@@ -22,12 +22,77 @@ export const loader = async ({ request }) => {
   return null;
 };
 
+const SITE = "https://askmerce.space";
+const TITLE = "Askmerce — Search that understands people";
+const DESCRIPTION =
+  "Askmerce lets shoppers search your Shopify store the way they talk — typos, everyday words and budgets — and shows the right products.";
+const IMAGE = `${SITE}/og-image.png`;
+
+// Questions and answers from the page's "Good to know" section,
+// for search engines and AI answer tools. Keep in sync with
+// landing.html.
+const FAQ = [
+  ["Do I need to know how to code?", "No. Install the app and switch it on in your theme settings. Everything else happens automatically."],
+  ["Will my store look different?", "No. Askmerce works inside the search bar your theme already has, so your design stays as it is."],
+  ["What happens when I change products?", "Search updates automatically. New products, edits and stock changes are picked up on their own."],
+  ["Can I choose what shows first?", "Yes. Goals & rules let you boost, lower or hide products in search results."],
+  ["How much does it cost?", "Askmerce is free for now."],
+  ["Where do I get help?", "Email us at support@appunik.com."],
+];
+
 export const meta = () => [
-  { title: "Askmerce — Search that understands people" },
+  { title: TITLE },
+  { name: "description", content: DESCRIPTION },
+  { tagName: "link", rel: "canonical", href: `${SITE}/` },
+
+  // Link previews (WhatsApp, LinkedIn, Slack, X, ...)
+  { property: "og:type", content: "website" },
+  { property: "og:site_name", content: "Askmerce" },
+  { property: "og:url", content: `${SITE}/` },
+  { property: "og:title", content: TITLE },
+  { property: "og:description", content: DESCRIPTION },
+  { property: "og:image", content: IMAGE },
+  { property: "og:image:width", content: "1200" },
+  { property: "og:image:height", content: "630" },
+  { property: "og:image:alt", content: "Askmerce — Search that understands people." },
+  { name: "twitter:card", content: "summary_large_image" },
+  { name: "twitter:title", content: TITLE },
+  { name: "twitter:description", content: DESCRIPTION },
+  { name: "twitter:image", content: IMAGE },
+  { name: "theme-color", content: "#0f172a" },
+
+  // Structured data
   {
-    name: "description",
-    content:
-      "Askmerce lets shoppers search your Shopify store the way they talk — typos, everyday words and budgets — and shows the right products.",
+    "script:ld+json": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${SITE}/#org`,
+          name: "AppUnik",
+          email: "support@appunik.com",
+        },
+        {
+          "@type": "SoftwareApplication",
+          name: "Askmerce",
+          url: `${SITE}/`,
+          image: IMAGE,
+          description: DESCRIPTION,
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Shopify",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          publisher: { "@id": `${SITE}/#org` },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: FAQ.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        },
+      ],
+    },
   },
 ];
 

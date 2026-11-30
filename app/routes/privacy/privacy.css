@@ -1,0 +1,59 @@
+/* Privacy policy page (askmerce.space/privacy): plain document style. */
+.privacy-page {
+  --pp-bg: #fff;
+  --pp-ink: #222;
+  --pp-muted: #555;
+  --pp-head: #1f2a44;
+  --pp-line: #e3e3e3;
+  min-height: 100vh;
+  background: var(--pp-bg);
+  color: var(--pp-ink);
+  font: 16px/1.6 Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  .privacy-page {
+    --pp-bg: #0f1117;
+    --pp-ink: #e5e7eb;
+    --pp-muted: #a3adbd;
+    --pp-head: #c6f432;
+    --pp-line: #2a2f3a;
+  }
+}
+body:has(.privacy-page) { margin: 0; }
+.privacy-page * { box-sizing: border-box; }
+.privacy-page .pp-top {
+  border-bottom: 1px solid var(--pp-line);
+}
+.privacy-page .pp-top div {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+.privacy-page .pp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pp-ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 19px;
+}
+.privacy-page .pp-brand img { width: 32px; height: 32px; border-radius: 9px; }
+.privacy-page main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 44px 20px 72px;
+}
+.privacy-page h1 { font-size: 32px; margin: 0 0 22px; }
+.privacy-page .pp-meta p { margin: 4px 0; color: var(--pp-muted); }
+.privacy-page hr { border: 0; border-top: 1px solid var(--pp-line); margin: 24px 0 8px; }
+.privacy-page h2 { font-size: 20px; color: var(--pp-head); margin: 28px 0 8px; }
+.privacy-page p { margin: 0 0 8px; }
+.privacy-page ul { margin: 6px 0 8px; padding-left: 22px; }
+.privacy-page li { margin: 6px 0; }
+.privacy-page a { color: inherit; }
+@media (max-width: 480px) {
+  .privacy-page main { padding: 32px 16px 56px; }
+  .privacy-page .pp-top div { padding: 14px 16px; }
+  .privacy-page h1 { font-size: 28px; }
+}
