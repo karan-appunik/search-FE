@@ -30,7 +30,7 @@ export default function Privacy() {
       <header className="pp-top">
         <div>
           <Link className="pp-brand" to="/">
-            <img src={logo} alt="" />
+            <img src={logo} alt="Askmerce logo" />
             askmerce
           </Link>
         </div>

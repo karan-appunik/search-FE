@@ -11,7 +11,7 @@ const SITE = "https://askmerce.space";
 const URL = `${SITE}/shopify-search-vs-askmerce`;
 const TITLE = "Shopify Search vs Askmerce: Turn More Searches into Sales";
 const DESCRIPTION =
-  "Shoppers describe what they need in their own words. Shopify's built-in search looks for exact matches; Askmerce understands intent, so every search leads to the right products.";
+  "Shoppers search in their own words. Shopify's built-in search looks for exact matches; Askmerce understands intent and shows the right products.";
 const EMAIL = "support@appunik.com";
 
 const ROWS = [
@@ -112,7 +112,7 @@ export default function Compare() {
       <header className="cmp-top">
         <div className="cmp-wrap">
           <Link className="cmp-brand" to="/">
-            <img src={logo} alt="" />
+            <img src={logo} alt="Askmerce logo" />
             askmerce
           </Link>
           <a className="cmp-btn" href="/install">Install</a>

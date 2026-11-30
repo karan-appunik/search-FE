@@ -1,7 +1,9 @@
 User-agent: *
 Allow: /
-Disallow: /app
-Disallow: /auth
+Disallow: /app$
+Disallow: /app/
+Disallow: /auth$
+Disallow: /auth/
 Disallow: /api/
 Disallow: /webhooks/
 
