@@ -55,8 +55,8 @@ export function CookieConsent() {
   return (
     <div className={styles.banner} role="dialog" aria-live="polite" aria-label="Cookie consent">
       <p className={styles.text}>
-        We use cookies (Microsoft Clarity) to see how visitors use this site
-        and make it better. No ads, no selling data.{" "}
+        We use cookies to understand how visitors use our site and improve
+        your experience.{" "}
         <a href="/privacy">Privacy policy</a>
       </p>
       <div className={styles.actions}>
