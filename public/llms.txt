@@ -22,4 +22,5 @@
 ## Links
 
 - [Website](https://askmerce.space/)
+- [Shopify search vs Askmerce](https://askmerce.space/shopify-search-vs-askmerce): side-by-side comparison and common questions
 - [Privacy policy](https://askmerce.space/privacy)
