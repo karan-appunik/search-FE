@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
 import logo from "../../assets/askmerce-icon.png";
+import { useClarity } from "../../utils/clarity";
 import privacyCss from "./privacy.css?url";
 
 // Public privacy policy (askmerce.space/privacy), linked from the
@@ -25,6 +26,8 @@ export const meta = () => [
 export const links = () => [{ rel: "stylesheet", href: privacyCss }];
 
 export default function Privacy() {
+  useClarity();
+
   return (
     <div className="privacy-page">
       <header className="pp-top">
@@ -92,8 +95,20 @@ export default function Privacy() {
           We use a cloud hosting provider to run the app&apos;s servers and an
           AI service to understand the meaning of shoppers&apos; search text
           and match it to products. These providers process data only to
-          deliver the app&apos;s search functionality. We do not share data
-          with third-party advertising or analytics services.
+          deliver the app&apos;s search functionality. Data from the app and
+          from your store is not shared with advertising or analytics
+          services.
+        </p>
+        <p>
+          On our website (askmerce.space) we use Microsoft Clarity to
+          understand how visitors use the site, such as pages viewed,
+          clicks, and scrolling, so we can improve it. Clarity uses cookies
+          and collects this usage data on Microsoft&apos;s behalf; it is not
+          used inside the app or on merchants&apos; stores. See the{" "}
+          <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">
+            Microsoft Privacy Statement
+          </a>{" "}
+          for details.
         </p>
 
         <h2>5. Data Storage and Security</h2>

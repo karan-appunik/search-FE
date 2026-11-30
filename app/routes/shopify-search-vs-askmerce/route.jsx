@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
 import logo from "../../assets/askmerce-icon.png";
+import { useClarity } from "../../utils/clarity";
 import pageCss from "./compare.css?url";
 
 // Public comparison page (askmerce.space/shopify-search-vs-askmerce).
@@ -107,6 +108,8 @@ export const links = () => [
 ];
 
 export default function Compare() {
+  useClarity();
+
   return (
     <div className="cmp-page">
       <header className="cmp-top">
