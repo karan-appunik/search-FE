@@ -137,3 +137,7 @@ body:has(.cmp-page) { margin: 0; }
   .cmp-faq details p { padding: 0 16px 16px; }
   .cmp-cta { border-radius: 24px; }
 }
+
+/* "Cookie settings" in the footer: a button that looks like the links */
+.cmp-cookie { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.cmp-cookie:hover { color: var(--c-ink); }

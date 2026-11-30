@@ -639,3 +639,8 @@ html,body{overflow-x:clip}
 
 /* jumping to a section (#install, #walkthrough ...): keep it below the sticky top bar */
 section[id],header[id]{scroll-margin-top:72px}
+
+/* "Cookie settings" in the footer: a button that looks like the links */
+footer .cookie-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+footer .cookie-link:hover{color:var(--ink)}
+html[data-theme="dark"] footer .cookie-link:hover{color:#fff}

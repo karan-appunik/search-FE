@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import logo from "../../assets/askmerce-icon.png";
-import { useClarity } from "../../utils/clarity";
+import { CookieConsent } from "../../components/CookieConsent";
 import privacyCss from "./privacy.css?url";
 
 // Public privacy policy (askmerce.space/privacy), linked from the
@@ -26,7 +26,6 @@ export const meta = () => [
 export const links = () => [{ rel: "stylesheet", href: privacyCss }];
 
 export default function Privacy() {
-  useClarity();
 
   return (
     <div className="privacy-page">
@@ -102,9 +101,15 @@ export default function Privacy() {
         <p>
           On our website (askmerce.space) we use Microsoft Clarity to
           understand how visitors use the site, such as pages viewed,
-          clicks, and scrolling, so we can improve it. Clarity uses cookies
-          and collects this usage data on Microsoft&apos;s behalf; it is not
-          used inside the app or on merchants&apos; stores. See the{" "}
+          clicks, and scrolling, so we can improve it. Clarity only runs if
+          you accept cookies in the banner on our website; it then uses
+          cookies and collects this usage data on Microsoft&apos;s behalf.
+          You can change your choice at any time with{" "}
+          <button type="button" className="pp-linkbtn" data-cookie-settings>
+            Cookie settings
+          </button>
+          . Clarity is not used inside the app or on merchants&apos; stores.
+          See the{" "}
           <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">
             Microsoft Privacy Statement
           </a>{" "}
@@ -153,6 +158,7 @@ export default function Privacy() {
           <a href={`mailto:${EMAIL}`}><b>{EMAIL}</b></a>.
         </p>
       </main>
+      <CookieConsent />
     </div>
   );
 }

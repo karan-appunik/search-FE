@@ -57,3 +57,4 @@ body:has(.privacy-page) { margin: 0; }
   .privacy-page .pp-top div { padding: 14px 16px; }
   .privacy-page h1 { font-size: 28px; }
 }
+.privacy-page .pp-linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }

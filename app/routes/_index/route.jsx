@@ -4,7 +4,7 @@ import { redirect, useNavigate } from "react-router";
 import landingCss from "./landing.css?url";
 import landingHtml from "./landing.html?raw";
 import { LANDING_SECTIONS, LANDING_SECTION_PATHS } from "./sections";
-import { useClarity } from "../../utils/clarity";
+import { CookieConsent } from "../../components/CookieConsent";
 
 // Public landing page (askmerce.space). Installation must start
 // from a Shopify-owned surface (App Store requirement 2.3.1), so
@@ -240,7 +240,6 @@ const BEFORE_PAINT = [
 export default function App() {
   useOpenDashboardWhenEmbedded();
   useLandingBehaviour();
-  useClarity();
 
   return (
     <>
@@ -254,6 +253,7 @@ export default function App() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: landingHtml }}
       />
+      <CookieConsent />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import logo from "../../assets/askmerce-icon.png";
-import { useClarity } from "../../utils/clarity";
+import { CookieConsent } from "../../components/CookieConsent";
 import pageCss from "./compare.css?url";
 
 // Public comparison page (askmerce.space/shopify-search-vs-askmerce).
@@ -108,7 +108,6 @@ export const links = () => [
 ];
 
 export default function Compare() {
-  useClarity();
 
   return (
     <div className="cmp-page">
@@ -205,10 +204,12 @@ export default function Compare() {
           <span>© 2026 Askmerce by AppUnik</span>
           <span>
             <Link to="/privacy">Privacy policy</Link>
+            <button type="button" className="cmp-cookie" data-cookie-settings>Cookie settings</button>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </span>
         </div>
       </footer>
+      <CookieConsent />
     </div>
   );
 }
