@@ -636,3 +636,6 @@ html,body{overflow-x:clip}
   .pane{padding:12px}
   .shop{height:540px}
 }
+
+/* jumping to a section (#install, #walkthrough ...): keep it below the sticky top bar */
+section[id],header[id]{scroll-margin-top:72px}

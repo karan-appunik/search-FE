@@ -9,9 +9,9 @@ import pageCss from "./compare.css?url";
 // search fair and current.
 const SITE = "https://askmerce.space";
 const URL = `${SITE}/shopify-search-vs-askmerce`;
-const TITLE = "Shopify search vs Askmerce — what's the difference?";
+const TITLE = "Shopify Search vs Askmerce: Turn More Searches into Sales";
 const DESCRIPTION =
-  "Shopify's built-in search matches the words in your products. Askmerce also understands what shoppers mean — other words, needs and budgets. See the difference side by side.";
+  "Shoppers describe what they need in their own words. Shopify's built-in search looks for exact matches; Askmerce understands intent, so every search leads to the right products.";
 const EMAIL = "support@appunik.com";
 
 const ROWS = [
@@ -80,7 +80,7 @@ export const meta = () => [
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Askmerce", item: `${SITE}/` },
-            { "@type": "ListItem", position: 2, name: "Shopify search vs Askmerce", item: URL },
+            { "@type": "ListItem", position: 2, name: "Shopify Search vs Askmerce", item: URL },
           ],
         },
         {
@@ -124,13 +124,19 @@ export default function Compare() {
           <Link to="/">Askmerce</Link> / <span>Shopify search vs Askmerce</span>
         </nav>
 
-        <h1>Shopify search vs Askmerce</h1>
-        <p className="cmp-answer">
-          <b>In short:</b> Shopify&apos;s built-in search finds products when
-          shoppers type the words in your products. Askmerce also understands
-          what they <em>mean</em> — other words, needs and budgets — so fewer
-          searches end in “No results”.
-        </p>
+        <section className="cmp-hero">
+          <p className="cmp-eyebrow">Shopify search vs Askmerce</p>
+          <h1>
+            Turn more searches <span>into sales.</span>
+          </h1>
+          <p className="cmp-answer">
+            Shoppers don&apos;t search in product names — they describe what
+            they need, in their own words, often with a budget. Shopify&apos;s
+            built-in search looks for exact matches. Askmerce understands the
+            intent behind every search and shows the right products, so fewer
+            shoppers leave with “No results”.
+          </p>
+        </section>
 
         <div className="cmp-table-wrap">
           <table className="cmp-table">
@@ -174,17 +180,20 @@ export default function Compare() {
 
         <h2>Questions merchants ask</h2>
         <div className="cmp-faq">
-          {FAQ.map(([question, answer]) => (
-            <section key={question}>
-              <h3>{question}</h3>
+          {FAQ.map(([question, answer], i) => (
+            <details key={question} open={i === 0}>
+              <summary>
+                <h3>{question}</h3>
+                <span className="cmp-chev" aria-hidden="true" />
+              </summary>
               <p>{answer}</p>
-            </section>
+            </details>
           ))}
         </div>
 
         <div className="cmp-cta">
           <h2>Say goodbye to “No results”.</h2>
-          <a className="cmp-btn cmp-btn-lime" href="/#install">See how Askmerce works</a>
+          <a className="cmp-btn cmp-btn-lime" href="/#walkthrough">See how Askmerce works</a>
         </div>
       </main>
 

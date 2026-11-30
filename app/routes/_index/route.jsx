@@ -136,6 +136,22 @@ function useOpenDashboardWhenEmbedded() {
   }, [navigate]);
 }
 
+// Opening e.g. askmerce.space/#install from another page: the
+// browser's own jump can happen before the page is ready (and the
+// router may reset the scroll), so go to that section once ready.
+function scrollToLinkedSection() {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (!id) {
+    return;
+  }
+  requestAnimationFrame(() => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  });
+}
+
 // Starts the page's animations and the light/dark switch in the
 // browser, and stops them when the page is left.
 function useLandingBehaviour() {
@@ -146,6 +162,7 @@ function useLandingBehaviour() {
     import("./landing-script.js").then(({ startLanding }) => {
       if (!cancelled) {
         stop = startLanding();
+        scrollToLinkedSection();
       }
     });
 
