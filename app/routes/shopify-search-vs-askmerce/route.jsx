@@ -115,7 +115,7 @@ export default function Compare() {
             <img src={logo} alt="" />
             askmerce
           </Link>
-          <a className="cmp-btn" href="/#install">Install</a>
+          <a className="cmp-btn" href="/install">Install</a>
         </div>
       </header>
 
@@ -193,7 +193,7 @@ export default function Compare() {
 
         <div className="cmp-cta">
           <h2>Say goodbye to “No results”.</h2>
-          <a className="cmp-btn cmp-btn-lime" href="/#walkthrough">See how Askmerce works</a>
+          <a className="cmp-btn cmp-btn-lime" href="/how-it-works">See how Askmerce works</a>
         </div>
       </main>
 

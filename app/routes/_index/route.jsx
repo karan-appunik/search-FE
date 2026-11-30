@@ -3,6 +3,7 @@ import { redirect, useNavigate } from "react-router";
 
 import landingCss from "./landing.css?url";
 import landingHtml from "./landing.html?raw";
+import { LANDING_SECTIONS, LANDING_SECTION_PATHS } from "./sections";
 
 // Public landing page (askmerce.space). Installation must start
 // from a Shopify-owned surface (App Store requirement 2.3.1), so
@@ -136,20 +137,69 @@ function useOpenDashboardWhenEmbedded() {
   }, [navigate]);
 }
 
-// Opening e.g. askmerce.space/#install from another page: the
-// browser's own jump can happen before the page is ready (and the
-// router may reset the scroll), so go to that section once ready.
-function scrollToLinkedSection() {
-  const id = decodeURIComponent(window.location.hash.slice(1));
-  if (!id) {
+// The section an address points to: askmerce.space/compare, or an
+// older link such as askmerce.space/#compare. Null for the top.
+function sectionPathFor(pathname, hash) {
+  const fromPath = pathname.replace(/^\/+|\/+$/g, "");
+  if (LANDING_SECTIONS[fromPath]) {
+    return fromPath;
+  }
+  const id = decodeURIComponent(hash.slice(1));
+  return LANDING_SECTION_PATHS.find((p) => LANDING_SECTIONS[p] === id) || null;
+}
+
+function scrollToSection(path, behavior) {
+  if (!path) {
+    window.scrollTo({ top: 0, behavior });
     return;
   }
-  requestAnimationFrame(() => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: "auto", block: "start" });
-    }
-  });
+  const section = document.getElementById(LANDING_SECTIONS[path]);
+  if (section) {
+    section.scrollIntoView({ behavior, block: "start" });
+  }
+}
+
+// Shows the section's own address (askmerce.space/compare) without
+// reloading the page or adding a "#".
+function showAddress(path) {
+  const url = path ? `/${path}` : "/";
+  if (window.location.pathname + window.location.hash !== url) {
+    window.history.replaceState(window.history.state, "", url);
+  }
+}
+
+// Opened at a section's address: go to that section once the page
+// is ready (the browser and the router would otherwise leave it at
+// the top).
+function openLinkedSection() {
+  const { pathname, hash } = window.location;
+  const path = sectionPathFor(pathname, hash);
+  if (!path && !hash) {
+    return;
+  }
+  showAddress(path);
+  requestAnimationFrame(() => scrollToSection(path, "auto"));
+}
+
+// Clicking a section link (/compare, /features, ... or the logo)
+// on this page: scroll there smoothly instead of loading the page
+// again, and show the section's address.
+function onSectionLinkClick(event) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return;
+  }
+  const link = event.target.closest && event.target.closest("a[href]");
+  const href = link && link.getAttribute("href");
+  if (!href || !href.startsWith("/") || link.target) {
+    return;
+  }
+  const path = href.replace(/^\/+|\/+$/g, "");
+  if (path !== "" && !LANDING_SECTIONS[path]) {
+    return;
+  }
+  event.preventDefault();
+  showAddress(path || null);
+  scrollToSection(path || null, "smooth");
 }
 
 // Starts the page's animations and the light/dark switch in the
@@ -162,12 +212,14 @@ function useLandingBehaviour() {
     import("./landing-script.js").then(({ startLanding }) => {
       if (!cancelled) {
         stop = startLanding();
-        scrollToLinkedSection();
+        openLinkedSection();
       }
     });
+    document.addEventListener("click", onSectionLinkClick);
 
     return () => {
       cancelled = true;
+      document.removeEventListener("click", onSectionLinkClick);
       if (stop) {
         stop();
       }
