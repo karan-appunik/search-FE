@@ -204,7 +204,6 @@ export default function Compare() {
           <span>© 2026 Askmerce by AppUnik</span>
           <span>
             <Link to="/privacy">Privacy policy</Link>
-            <button type="button" className="cmp-cookie" data-cookie-settings>Cookie settings</button>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </span>
         </div>
