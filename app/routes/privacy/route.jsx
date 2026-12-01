@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import logo from "../../assets/askmerce-icon.png";
 import { CookieConsent } from "../../components/CookieConsent";
+import { ThemeScript, ThemeToggle } from "../../components/theme/Theme";
 import privacyCss from "./privacy.css?url";
 
 // Public privacy policy (askmerce.space/privacy), linked from the
@@ -29,12 +30,14 @@ export default function Privacy() {
 
   return (
     <div className="privacy-page">
+      <ThemeScript />
       <header className="pp-top">
         <div>
           <Link className="pp-brand" to="/">
             <img src={logo} alt="Askmerce logo" />
             askmerce
           </Link>
+          <ThemeToggle />
         </div>
       </header>
 

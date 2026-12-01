@@ -10,21 +10,23 @@
   color: var(--pp-ink);
   font: 16px/1.6 Helvetica, Arial, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  .privacy-page {
+/* dark theme: the site-wide light/dark switch (html[data-theme]) */
+html[data-theme="dark"] .privacy-page {
     --pp-bg: #0f1117;
     --pp-ink: #e5e7eb;
     --pp-muted: #a3adbd;
     --pp-head: #c6f432;
     --pp-line: #2a2f3a;
   }
-}
 body:has(.privacy-page) { margin: 0; }
 .privacy-page * { box-sizing: border-box; }
 .privacy-page .pp-top {
   border-bottom: 1px solid var(--pp-line);
 }
 .privacy-page .pp-top div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   max-width: 760px;
   margin: 0 auto;
   padding: 16px 20px;

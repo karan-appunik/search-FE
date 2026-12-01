@@ -5,6 +5,7 @@ import landingCss from "./landing.css?url";
 import landingHtml from "./landing.html?raw";
 import { LANDING_SECTIONS, LANDING_SECTION_PATHS } from "./sections";
 import { CookieConsent } from "../../components/CookieConsent";
+import { applySavedTheme } from "../../components/theme/Theme";
 
 // Public landing page (askmerce.space). Installation must start
 // from a Shopify-owned surface (App Store requirement 2.3.1), so
@@ -207,6 +208,10 @@ function onSectionLinkClick(event) {
 // browser, and stops them when the page is left.
 function useLandingBehaviour() {
   useEffect(() => {
+    // Opened through an in-site link: the before-paint script
+    // doesn't run then, so apply the saved theme here.
+    applySavedTheme();
+
     let stop = null;
     let cancelled = false;
 

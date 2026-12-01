@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import logo from "../../assets/askmerce-icon.png";
 import { CookieConsent } from "../CookieConsent";
+import { ThemeScript, ThemeToggle } from "../theme/Theme";
 
 // Shared header + footer for the public website pages (blog,
 // contact). Styles: site.css (load it in the page's links()).
@@ -22,6 +23,7 @@ export const FONT_LINKS = [
 export function SiteChrome({ children }) {
   return (
     <div className="site-page">
+      <ThemeScript />
       <header className="site-top">
         <div className="site-wrap">
           <Link className="site-brand" to="/">
@@ -33,6 +35,7 @@ export function SiteChrome({ children }) {
             <a href="/how-it-works">How it works</a>
             <Link to="/blog">Blog</Link>
             <Link to="/contact">Contact</Link>
+            <ThemeToggle />
             <a className="site-btn" href="/install">Install</a>
           </nav>
         </div>

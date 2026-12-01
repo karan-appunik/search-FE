@@ -18,8 +18,8 @@
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-@media (prefers-color-scheme: dark) {
-  .cmp-page {
+/* dark theme: the site-wide light/dark switch (html[data-theme]) */
+html[data-theme="dark"] .cmp-page {
     --c-bg: #07080c;
     --c-card: #0f1117;
     --c-ink: #f1f5f9;
@@ -28,7 +28,6 @@
     --c-lime-deep: #c6f432;
     --c-lime-soft: #1d2408;
   }
-}
 body:has(.cmp-page) { margin: 0; }
 .cmp-page * { box-sizing: border-box; }
 .cmp-page a { color: inherit; }
@@ -39,6 +38,7 @@ body:has(.cmp-page) { margin: 0; }
 /* ---------- top bar ---------- */
 .cmp-top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--c-bg) 85%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--c-line); }
 .cmp-top .cmp-wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.cmp-top-actions { display: flex; align-items: center; gap: 12px; }
 .cmp-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 21px var(--c-display); }
 .cmp-brand img { width: 36px; height: 36px; border-radius: 10px; }
 .cmp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--c-ink); color: var(--c-bg) !important; font-weight: 600; text-decoration: none; transition: transform .2s; }

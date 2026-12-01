@@ -20,8 +20,8 @@
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-@media (prefers-color-scheme: dark) {
-  .site-page {
+/* dark theme: the site-wide light/dark switch (html[data-theme]) */
+html[data-theme="dark"] .site-page {
     --s-bg: #07080c;
     --s-card: #0f1117;
     --s-ink: #f1f5f9;
@@ -30,7 +30,6 @@
     --s-lime-deep: #c6f432;
     --s-lime-soft: #1d2408;
   }
-}
 body:has(.site-page) { margin: 0; }
 .site-page * { box-sizing: border-box; }
 .site-page a { color: inherit; }

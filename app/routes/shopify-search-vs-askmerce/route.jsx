@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import logo from "../../assets/askmerce-icon.png";
 import { CookieConsent } from "../../components/CookieConsent";
+import { ThemeScript, ThemeToggle } from "../../components/theme/Theme";
 import pageCss from "./compare.css?url";
 
 // Public comparison page (askmerce.space/shopify-search-vs-askmerce).
@@ -111,13 +112,17 @@ export default function Compare() {
 
   return (
     <div className="cmp-page">
+      <ThemeScript />
       <header className="cmp-top">
         <div className="cmp-wrap">
           <Link className="cmp-brand" to="/">
             <img src={logo} alt="Askmerce logo" />
             askmerce
           </Link>
-          <a className="cmp-btn" href="/install">Install</a>
+          <span className="cmp-top-actions">
+            <ThemeToggle />
+            <a className="cmp-btn" href="/install">Install</a>
+          </span>
         </div>
       </header>
 
