@@ -23,4 +23,6 @@
 
 - [Website](https://askmerce.space/)
 - [Shopify search vs Askmerce](https://askmerce.space/shopify-search-vs-askmerce): side-by-side comparison and common questions
+- [Blog](https://askmerce.space/blog): guides on Shopify search and Askmerce updates
+- [Contact](https://askmerce.space/contact): questions, support and partnerships
 - [Privacy policy](https://askmerce.space/privacy)

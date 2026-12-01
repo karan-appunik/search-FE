@@ -1,0 +1,65 @@
+/* Blog list cards + article page. Uses the site.css tokens. */
+
+.blog-empty { padding: 40px 24px; text-align: center; color: var(--s-ink-2); background: var(--s-card); border: 1px dashed var(--s-line); border-radius: 22px; }
+
+.blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.blog-card { background: var(--s-card); border: 1px solid var(--s-line); border-radius: 22px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.blog-card:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -30px rgba(15, 23, 42, .45); }
+.blog-card-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
+.blog-card-cover { aspect-ratio: 1200 / 630; background: #0f172a; overflow: hidden; }
+.blog-card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.blog-card-cover-fallback { display: flex; align-items: flex-end; height: 100%; padding: 18px; font: 700 22px var(--s-display); color: var(--s-lime); background: radial-gradient(circle at 85% 10%, rgba(198, 244, 50, .35), transparent 55%), #0f172a; }
+.blog-card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.blog-card-cat { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--s-lime-deep); }
+.blog-card h2, .blog-card h3 { font-size: 20px; line-height: 1.25; }
+.blog-card-excerpt { margin: 0; color: var(--s-ink-2); font-size: 15px; line-height: 1.55; }
+.blog-meta { margin: auto 0 0; font-size: 13.5px; color: var(--s-ink-2); }
+
+.blog-pager { display: flex; justify-content: space-between; margin-top: 28px; font-weight: 600; }
+.blog-pager a { text-decoration: none; }
+.blog-pager a:hover { text-decoration: underline; }
+
+/* ---------- article ---------- */
+.post { max-width: 760px; margin: 28px auto 0; }
+.post-head { display: flex; flex-direction: column; gap: 12px; }
+.site-page .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; }
+.post-excerpt { margin: 0; font-size: clamp(17px, 1.8vw, 20px); color: var(--s-ink-2); line-height: 1.6; }
+.post-head .blog-meta { margin-top: 4px; }
+.post-cover { width: 100%; margin: 28px 0 0; border-radius: 22px; display: block; }
+
+.post-body { margin-top: 32px; font-size: 18px; line-height: 1.75; }
+.post-body > :first-child { margin-top: 0; }
+.post-body p, .post-body ul, .post-body ol, .post-body blockquote, .post-body pre, .post-body table { margin: 0 0 1.2em; }
+.site-page .post-body h2 { font-size: clamp(24px, 3vw, 30px); margin: 1.8em 0 .5em; line-height: 1.2; scroll-margin-top: 84px; }
+.site-page .post-body h3 { font-size: 21px; margin: 1.5em 0 .4em; scroll-margin-top: 84px; }
+.site-page .post-body h4 { font-size: 18px; margin: 1.3em 0 .3em; }
+.post-body a { color: var(--s-lime-deep); text-decoration: underline; text-underline-offset: 3px; }
+.post-body ul, .post-body ol { padding-left: 1.3em; }
+.post-body li { margin: .35em 0; }
+.post-body img { max-width: 100%; height: auto; border-radius: 16px; display: block; margin: 1.6em auto; }
+.post-body blockquote { border-left: 4px solid var(--s-lime); padding: 6px 0 6px 18px; color: var(--s-ink-2); font-style: italic; }
+.post-body code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--s-lime-soft); padding: 2px 6px; border-radius: 6px; }
+.post-body pre { background: #0f172a; color: #e2e8f0; padding: 18px; border-radius: 14px; overflow-x: auto; font-size: 14px; }
+.post-body pre code { background: none; padding: 0; }
+.post-body table { width: 100%; border-collapse: collapse; font-size: 15.5px; display: block; overflow-x: auto; }
+.post-body th, .post-body td { border: 1px solid var(--s-line); padding: 10px 12px; text-align: left; }
+.post-body hr { border: 0; border-top: 1px solid var(--s-line); margin: 2em 0; }
+
+.post-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 28px 0 0; }
+.post-tags li { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--s-lime-soft); color: var(--s-ink); }
+
+.post-cta { margin-top: 48px; border-radius: 28px; background: #0f172a; color: #fff; padding: clamp(32px, 5vw, 52px) 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.site-page .post-cta h2 { color: #fff; font-size: clamp(24px, 3.4vw, 34px); }
+.post-cta p { margin: 0; color: #cbd5e1; }
+
+.post-more { margin-top: 64px; }
+.site-page .post-more h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 18px; }
+
+@media (max-width: 900px) {
+  .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .blog-grid { grid-template-columns: 1fr; }
+  .post-body { font-size: 17px; }
+  .post-cta { border-radius: 22px; }
+}

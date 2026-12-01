@@ -203,6 +203,8 @@ export default function Compare() {
         <div className="cmp-wrap">
           <span>© 2026 Askmerce by AppUnik</span>
           <span>
+            <Link to="/blog">Blog</Link>
+            <Link to="/contact">Contact</Link>
             <Link to="/privacy">Privacy policy</Link>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </span>

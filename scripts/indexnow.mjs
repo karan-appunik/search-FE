@@ -1,16 +1,20 @@
 // Tells Bing (and the other IndexNow search engines) that the
 // public pages changed, so they are crawled soon instead of waiting.
 // Run after deploying: npm run indexnow
-// Sends every URL in public/sitemap.xml, or only the URLs given:
+// Sends every URL in the live sitemap (askmerce.space/sitemap.xml,
+// which includes blog posts), or only the URLs given:
 //   npm run indexnow -- https://askmerce.space/privacy
-import { readFile } from "node:fs/promises";
 import process from "node:process";
 
 const HOST = "askmerce.space";
 const KEY = "da201de9c04a411b9f43aa0912645930";
 
 async function sitemapUrls() {
-  const xml = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  const res = await fetch(`https://${HOST}/sitemap.xml`);
+  if (!res.ok) {
+    throw new Error(`Could not read the sitemap: ${res.status}`);
+  }
+  const xml = await res.text();
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 }
 
