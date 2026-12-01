@@ -1,0 +1,59 @@
+/* Contact page. Uses the site.css tokens. */
+
+.ct-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+.ct-card { background: var(--s-card); border: 1px solid var(--s-line); border-radius: 22px; padding: 22px; }
+.ct-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: var(--s-lime-soft); font-size: 22px; }
+.site-page .ct-card h2 { font-size: 20px; margin: 14px 0 6px; }
+.ct-card p { margin: 0; color: var(--s-ink-2); font-size: 15px; }
+
+.ct-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.ct-form-box { background: var(--s-card); border: 1px solid var(--s-line); border-radius: 26px; padding: clamp(22px, 3.5vw, 36px); }
+.site-page .ct-form-box > h2 { font-size: clamp(22px, 2.6vw, 28px); margin-bottom: 18px; }
+
+.ct-form { display: flex; flex-direction: column; gap: 16px; }
+.ct-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ct-field { display: flex; flex-direction: column; gap: 6px; }
+.ct-field label { font-size: 14px; font-weight: 600; }
+.ct-field input, .ct-field select, .ct-field textarea {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--s-line); border-radius: 12px;
+  background: var(--s-bg); color: var(--s-ink); font: 400 15.5px/1.5 Inter, -apple-system, "Segoe UI", sans-serif;
+  transition: border-color .2s, box-shadow .2s;
+}
+.ct-field textarea { resize: vertical; min-height: 140px; }
+.ct-field input:focus, .ct-field select:focus, .ct-field textarea:focus {
+  outline: none; border-color: var(--s-lime-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--s-lime) 45%, transparent);
+}
+.ct-field.has-error input, .ct-field.has-error select, .ct-field.has-error textarea { border-color: #dc2626; }
+.ct-hint { color: var(--s-ink-2); font-size: 13px; }
+.ct-error { color: #dc2626; font-size: 13px; font-weight: 500; }
+
+.ct-consent { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: 14px; color: var(--s-ink-2); }
+.ct-consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: #0f172a; }
+.ct-consent .ct-error { grid-column: 2; }
+.ct-consent.has-error label { color: #dc2626; }
+
+.ct-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.ct-submit { align-self: flex-start; min-height: 50px; padding: 0 30px; border: 0; font: 600 16px Inter, -apple-system, "Segoe UI", sans-serif; cursor: pointer; }
+.ct-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+
+.ct-form-error { margin: 0; padding: 12px 14px; border-radius: 12px; background: #fde2e1; color: #991b1b; font-size: 14.5px; }
+.ct-success { padding: 26px; border-radius: 18px; background: var(--s-lime-soft); }
+.site-page .ct-success h3 { font-size: 22px; margin-bottom: 6px; }
+.ct-success p { margin: 0; color: var(--s-ink-2); }
+
+.ct-side { display: flex; flex-direction: column; gap: 14px; }
+.ct-side-box { background: var(--s-card); border: 1px solid var(--s-line); border-radius: 22px; padding: 20px 22px; }
+.site-page .ct-side-box h2 { font-size: 18px; margin-bottom: 6px; }
+.ct-side-box p { margin: 0 0 4px; overflow-wrap: anywhere; }
+.ct-side-box a { color: var(--s-lime-deep); font-weight: 600; }
+.ct-muted { color: var(--s-ink-2); font-size: 14.5px; }
+
+@media (max-width: 900px) {
+  .ct-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ct-cards { grid-template-columns: 1fr; }
+  .ct-row { grid-template-columns: 1fr; }
+  .ct-submit { align-self: stretch; }
+}

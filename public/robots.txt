@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /app$
+Disallow: /app/
+Disallow: /auth$
+Disallow: /auth/
+Disallow: /api/
+Disallow: /webhooks/
+
+Sitemap: https://askmerce.space/sitemap.xml

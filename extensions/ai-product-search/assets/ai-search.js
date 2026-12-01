@@ -4893,12 +4893,27 @@ function showStatus(
     /*
      * Shopify can create search modals/drawers later,
      * so watch for newly-created search inputs.
+     *
+     * Busy pages (sliders, pop-ups, cart drawers) change the
+     * page many times a second; look for new inputs at most
+     * once per frame instead of on every change.
      */
+    let attachQueued = false;
+
     const observer =
       new MutationObserver(
         () => {
 
-          attachAllInputs();
+          if (attachQueued) {
+            return;
+          }
+
+          attachQueued = true;
+
+          window.requestAnimationFrame(() => {
+            attachQueued = false;
+            attachAllInputs();
+          });
 
         }
       );

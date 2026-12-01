@@ -1,0 +1,84 @@
+/* Dark card at the bottom of the screen; reads well in light and
+   dark mode on every public page. */
+.banner {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px 16px 22px;
+  border-radius: 20px;
+  background: #0f172a;
+  color: #e2e8f0;
+  box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  font: 14.5px/1.5 Inter, -apple-system, "Segoe UI", sans-serif;
+  animation: rise 0.35s ease-out;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner { animation: none; }
+}
+.text {
+  margin: 0;
+  flex: 1;
+}
+.text a {
+  color: #c6f432;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.decline,
+.accept {
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font: 600 14.5px Inter, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.decline:hover,
+.accept:hover {
+  transform: translateY(-1px);
+}
+.decline:focus-visible,
+.accept:focus-visible {
+  outline: 2px solid #c6f432;
+  outline-offset: 2px;
+}
+.decline {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid #475569;
+}
+.accept {
+  background: #c6f432;
+  color: #0f172a;
+  border: 0;
+}
+
+/* Phones: text on top, two equal buttons below. */
+@media (max-width: 560px) {
+  .banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    bottom: 12px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .actions > button {
+    flex: 1;
+  }
+}

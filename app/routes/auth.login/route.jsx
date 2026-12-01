@@ -1,47 +1,25 @@
-import { AppProvider } from "@shopify/shopify-app-react-router/react";
-import { useState } from "react";
-import { Form, useActionData, useLoaderData } from "react-router";
+import { redirect } from "react-router";
 import { login } from "../../shopify.server";
-import { loginErrorMessage } from "./error.server";
 
-export const loader = async ({ request }) => {
-  const errors = loginErrorMessage(await login(request));
+// Merchants install and open Askmerce from Shopify, never by typing
+// their store address (App Store requirement 2.3.1), so this page
+// has no "Shop domain" form.
+//
+// - A link from Shopify that already names the shop goes straight
+//   on to Shopify's login (login() redirects there).
+// - Anything else (someone opening /auth/login directly, or an
+//   invalid shop) goes to the website, where the Install button
+//   leads to Shopify.
+async function continueToShopify(request) {
+  const url = new URL(request.url);
 
-  return { errors };
-};
+  if (url.searchParams.get("shop")) {
+    await login(request);
+  }
 
-export const action = async ({ request }) => {
-  const errors = loginErrorMessage(await login(request));
-
-  return {
-    errors,
-  };
-};
-
-export default function Auth() {
-  const loaderData = useLoaderData();
-  const actionData = useActionData();
-  const [shop, setShop] = useState("");
-  const { errors } = actionData || loaderData;
-
-  return (
-    <AppProvider embedded={false}>
-      <s-page>
-        <Form method="post">
-          <s-section heading="Log in">
-            <s-text-field
-              name="shop"
-              label="Shop domain"
-              details="example.myshopify.com"
-              value={shop}
-              onChange={(e) => setShop(e.currentTarget.value)}
-              autocomplete="on"
-              error={errors.shop}
-            ></s-text-field>
-            <s-button type="submit">Log in</s-button>
-          </s-section>
-        </Form>
-      </s-page>
-    </AppProvider>
-  );
+  throw redirect("/");
 }
+
+export const loader = ({ request }) => continueToShopify(request);
+
+export const action = ({ request }) => continueToShopify(request);

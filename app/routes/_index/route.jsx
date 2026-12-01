@@ -1,11 +1,16 @@
 import { useEffect } from "react";
 import { redirect, useNavigate } from "react-router";
-import styles from "./styles.module.css";
 
-// Public landing page. Installation must start from a
-// Shopify-owned surface (App Store requirement 2.3.1), so there
-// is no "enter your shop domain" form here; merchants install
-// and open the app from Shopify.
+import landingCss from "./landing.css?url";
+import landingHtml from "./landing.html?raw";
+import { LANDING_SECTIONS, LANDING_SECTION_PATHS } from "./sections";
+import { CookieConsent } from "../../components/CookieConsent";
+import { applySavedTheme } from "../../components/theme/Theme";
+
+// Public landing page (askmerce.space). Installation must start
+// from a Shopify-owned surface (App Store requirement 2.3.1), so
+// there is no "enter your shop domain" form here; merchants
+// install and open the app from Shopify.
 // Any sign the request comes from the Shopify admin: open the
 // app (the dashboard) straight away.
 const ADMIN_PARAMS = ["shop", "host", "embedded", "id_token", "hmac"];
@@ -20,10 +25,94 @@ export const loader = async ({ request }) => {
   return null;
 };
 
+const SITE = "https://askmerce.space";
+const TITLE = "Askmerce — Search that understands people";
+const DESCRIPTION =
+  "Askmerce lets shoppers search your Shopify store the way they talk — typos, everyday words and budgets — and shows the right products.";
+const IMAGE = `${SITE}/og-image.png`;
+
+// Questions and answers from the page's "Good to know" section,
+// for search engines and AI answer tools. Keep in sync with
+// landing.html.
+const FAQ = [
+  ["Do I need to know how to code?", "No. Install the app and switch it on in your theme settings. Everything else happens automatically."],
+  ["Will my store look different?", "No. Askmerce works inside the search bar your theme already has, so your design stays as it is."],
+  ["What happens when I change products?", "Search updates automatically. New products, edits and stock changes are picked up on their own."],
+  ["Can I choose what shows first?", "Yes. Goals & rules let you boost, lower or hide products in search results."],
+  ["How much does it cost?", "Askmerce is free for now."],
+  ["Where do I get help?", "Email us at support@appunik.com."],
+];
+
+export const meta = () => [
+  { title: TITLE },
+  { name: "description", content: DESCRIPTION },
+  { tagName: "link", rel: "canonical", href: `${SITE}/` },
+
+  // Link previews (WhatsApp, LinkedIn, Slack, X, ...)
+  { property: "og:type", content: "website" },
+  { property: "og:site_name", content: "Askmerce" },
+  { property: "og:url", content: `${SITE}/` },
+  { property: "og:title", content: TITLE },
+  { property: "og:description", content: DESCRIPTION },
+  { property: "og:image", content: IMAGE },
+  { property: "og:image:width", content: "1200" },
+  { property: "og:image:height", content: "630" },
+  { property: "og:image:alt", content: "Askmerce — Search that understands people." },
+  { name: "twitter:card", content: "summary_large_image" },
+  { name: "twitter:title", content: TITLE },
+  { name: "twitter:description", content: DESCRIPTION },
+  { name: "twitter:image", content: IMAGE },
+  { name: "theme-color", content: "#0f172a" },
+
+  // Structured data
+  {
+    "script:ld+json": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${SITE}/#org`,
+          name: "AppUnik",
+          email: "support@appunik.com",
+        },
+        {
+          "@type": "SoftwareApplication",
+          name: "Askmerce",
+          url: `${SITE}/`,
+          image: IMAGE,
+          description: DESCRIPTION,
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Shopify",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          publisher: { "@id": `${SITE}/#org` },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: FAQ.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        },
+      ],
+    },
+  },
+];
+
+export const links = () => [
+  { rel: "preconnect", href: "https://fonts.googleapis.com" },
+  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+  {
+    rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+  },
+  { rel: "stylesheet", href: landingCss },
+];
+
 // Shown inside the Shopify admin only for a moment if the admin
 // loaded this address without its usual parameters: it goes on
 // to the dashboard. Outside Shopify (e.g. someone opening the
-// app's address directly) the public description below shows.
+// app's address directly) the landing page below shows.
 function useOpenDashboardWhenEmbedded() {
   const navigate = useNavigate();
 
@@ -50,47 +139,126 @@ function useOpenDashboardWhenEmbedded() {
   }, [navigate]);
 }
 
+// The section an address points to: askmerce.space/compare, or an
+// older link such as askmerce.space/#compare. Null for the top.
+function sectionPathFor(pathname, hash) {
+  const fromPath = pathname.replace(/^\/+|\/+$/g, "");
+  if (LANDING_SECTIONS[fromPath]) {
+    return fromPath;
+  }
+  const id = decodeURIComponent(hash.slice(1));
+  return LANDING_SECTION_PATHS.find((p) => LANDING_SECTIONS[p] === id) || null;
+}
+
+function scrollToSection(path, behavior) {
+  if (!path) {
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
+  const section = document.getElementById(LANDING_SECTIONS[path]);
+  if (section) {
+    section.scrollIntoView({ behavior, block: "start" });
+  }
+}
+
+// Shows the section's own address (askmerce.space/compare) without
+// reloading the page or adding a "#".
+function showAddress(path) {
+  const url = path ? `/${path}` : "/";
+  if (window.location.pathname + window.location.hash !== url) {
+    window.history.replaceState(window.history.state, "", url);
+  }
+}
+
+// Opened at a section's address: go to that section once the page
+// is ready (the browser and the router would otherwise leave it at
+// the top).
+function openLinkedSection() {
+  const { pathname, hash } = window.location;
+  const path = sectionPathFor(pathname, hash);
+  if (!path && !hash) {
+    return;
+  }
+  showAddress(path);
+  requestAnimationFrame(() => scrollToSection(path, "auto"));
+}
+
+// Clicking a section link (/compare, /features, ... or the logo)
+// on this page: scroll there smoothly instead of loading the page
+// again, and show the section's address.
+function onSectionLinkClick(event) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return;
+  }
+  const link = event.target.closest && event.target.closest("a[href]");
+  const href = link && link.getAttribute("href");
+  if (!href || !href.startsWith("/") || link.target) {
+    return;
+  }
+  const path = href.replace(/^\/+|\/+$/g, "");
+  if (path !== "" && !LANDING_SECTIONS[path]) {
+    return;
+  }
+  event.preventDefault();
+  showAddress(path || null);
+  scrollToSection(path || null, "smooth");
+}
+
+// Starts the page's animations and the light/dark switch in the
+// browser, and stops them when the page is left.
+function useLandingBehaviour() {
+  useEffect(() => {
+    // Opened through an in-site link: the before-paint script
+    // doesn't run then, so apply the saved theme here.
+    applySavedTheme();
+
+    let stop = null;
+    let cancelled = false;
+
+    import("./landing-script.js").then(({ startLanding }) => {
+      if (!cancelled) {
+        stop = startLanding();
+        openLinkedSection();
+      }
+    });
+    document.addEventListener("click", onSectionLinkClick);
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener("click", onSectionLinkClick);
+      if (stop) {
+        stop();
+      }
+      document.documentElement.removeAttribute("data-theme");
+    };
+  }, []);
+}
+
+// Runs before the page paints: inside the admin it hides the page
+// while going on to the dashboard; outside it picks the colour
+// theme (light unless the visitor chose dark before).
+const BEFORE_PAINT = [
+  "(function(){var s=window.location.search;if(!s)return;var e=true;try{e=window.top!==window.self;}catch(x){}if(e){document.documentElement.style.visibility='hidden';window.location.replace('/app'+s);}})();",
+  "(function(){var t='light';try{var v=localStorage.getItem('askmerce-theme');if(v==='light'||v==='dark')t=v;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();",
+].join("");
+
 export default function App() {
   useOpenDashboardWhenEmbedded();
+  useLandingBehaviour();
 
   return (
-    <div className={styles.index}>
-      {/* Runs before the page paints, so inside the admin the
-          description never flashes before the dashboard opens. */}
+    <>
       <script
         // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{
-          __html:
-            "(function(){var s=window.location.search;if(!s)return;var e=true;try{e=window.top!==window.self;}catch(x){}if(e){document.documentElement.style.visibility='hidden';window.location.replace('/app'+s);}})();"
-        }}
+        dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }}
       />
-      <div className={styles.content}>
-        <h1 className={styles.heading}>Askmerce</h1>
-        <p className={styles.text}>
-          Let shoppers search your store the way they talk, and find the
-          right products instantly.
-        </p>
-        <p>
-          Install Askmerce from the Shopify App Store, then open it
-          from <strong>Apps</strong> in your Shopify admin.
-        </p>
-        <ul className={styles.list}>
-          <li>
-            <strong>Natural-language search</strong>. Shoppers can type
-            requests like &quot;something warm for winter&quot; and AI finds
-            the products that match what they mean.
-          </li>
-          <li>
-            <strong>Instant, typo-tolerant results</strong>. Suggestions appear
-            while shoppers type, even with partial words or spelling mistakes,
-            right in your existing theme search bar.
-          </li>
-          <li>
-            <strong>Search rules</strong>. Boost, exclude or demote selected
-            products in search results to match your merchandising goals.
-          </li>
-        </ul>
-      </div>
-    </div>
+      <div
+        // Static marketing markup kept as HTML so the design stays
+        // exactly as approved; it contains no user input.
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: landingHtml }}
+      />
+      <CookieConsent />
+    </>
   );
 }

@@ -1,0 +1,28 @@
+# Askmerce
+
+> Askmerce is a Shopify app that makes a store's search understand people. Shoppers can type the way they talk — with typos, everyday words or budgets — and see the right products instead of "No results". Made by AppUnik.
+
+## What it does
+
+- Understands typos and other words for the same thing (for example "sneekers" finds sneakers, "couch" finds sofas).
+- Understands needs and budgets (for example "warm jacket for winter hikes" or "gift for dad under $50").
+- Search questions: the merchant adds ready-made questions (like "What's best for cold weather?") that shoppers see under the search bar and can tap to see products.
+- Goals & rules: the merchant can boost, demote or exclude products in search results.
+- Always in sync: new products, edits and stock changes are picked up automatically.
+- Fits the theme: works inside the search bar the store's theme already has. No code needed.
+
+## For merchants
+
+- Who it's for: Shopify merchants whose shoppers can't find products with the built-in search.
+- Setup: install from Shopify, then switch it on in the theme settings.
+- Availability: coming soon to the Shopify App Store.
+- Pricing: free for now.
+- Support: support@appunik.com
+
+## Links
+
+- [Website](https://askmerce.space/)
+- [Shopify search vs Askmerce](https://askmerce.space/shopify-search-vs-askmerce): side-by-side comparison and common questions
+- [Blog](https://askmerce.space/blog): guides on Shopify search and Askmerce updates
+- [Contact](https://askmerce.space/contact): questions, support and partnerships
+- [Privacy policy](https://askmerce.space/privacy)
