@@ -1,5 +1,6 @@
-// Microsoft Clarity (website analytics: visits, scroll, heatmaps)
-// for the public website only — home, comparison and privacy pages.
+// Microsoft Clarity (website analytics: visits, scroll, heatmaps) and
+// Google Tag Manager for the public website only — home, blog,
+// contact, comparison and privacy pages.
 // Never used in the Shopify admin app (/app). It only loads after
 // the visitor accepts cookies (see components/CookieConsent.jsx).
 const CLARITY_PROJECT_ID = "zlphh47dgn";
@@ -44,9 +45,39 @@ function loadClarity() {
   }
 }
 
+// Google Tag Manager, same rules as Clarity: public website only,
+// and only after the visitor accepts cookies. Loaded once per page.
+const GTM_CONTAINER_ID = "GTM-T5VCC6TH";
+
+function gtag() {
+  window.dataLayer.push(arguments);
+}
+
+function loadGoogleTagManager() {
+  window.dataLayer = window.dataLayer || [];
+  if (window.askmerceGtmLoaded) {
+    gtag("consent", "update", { analytics_storage: "granted" });
+    return;
+  }
+  window.askmerceGtmLoaded = true;
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted",
+  });
+  gtag("js", new Date());
+  window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`;
+  document.head.prepend(script);
+}
+
 export function startAnalytics() {
   loadClarity();
   window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+  loadGoogleTagManager();
 }
 
 // Visitor declined after accepting earlier: stop Clarity and let it
@@ -55,5 +86,8 @@ export function stopAnalytics() {
   if (window.clarity) {
     window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
     window.clarity("consent", false);
+  }
+  if (window.askmerceGtmLoaded) {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
 }
