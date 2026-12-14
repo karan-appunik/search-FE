@@ -21,6 +21,13 @@ url = "/api/ai-search"
 prefix = "apps"
 subpath = "askmerce"
 
+# Required by Shopify for apps with an app embed or app proxy. Both are empty
+# because ai-search.js only calls the store's own domain (the app proxy above).
+# If the storefront script ever loads from or calls another domain, add it here.
+[network_access]
+allowed_sources = []
+allowed_navigation_hosts = []
+
 [webhooks]
 # Same version as the app code (ApiVersion.July26 in app/shopify.server.js).
 api_version = "2026-07"
