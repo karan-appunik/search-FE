@@ -4068,8 +4068,21 @@ function showStatus(
 
     const target = new URL(action, window.location.origin);
 
+    /*
+     * Inside the theme editor, Shopify rewrites the preview URL
+     * and drops q when the URL has a bracketed field such as
+     * Dawn's hidden options[prefix]=last, so the results page
+     * opened empty. Those fields are left out in the editor
+     * only; on the storefront every theme field is kept.
+     */
+    const inThemeEditor = Boolean(window.Shopify?.designMode);
+
     if (form) {
       for (const [key, value] of new FormData(form).entries()) {
+        if (inThemeEditor && key.includes("[")) {
+          continue;
+        }
+
         if (key !== "q" && typeof value === "string") {
           target.searchParams.append(key, value);
         }
