@@ -7,10 +7,10 @@ const SITE = "https://askmerce.space";
 // Fixed pages: [path, last changed].
 const PAGES = [
   ["/", "2026-12-01"],
-  ["/shopify-search-vs-askmerce", "2026-12-01"],
+  ["/keyword-search-vs-ai-search", "2026-12-11"],
   ["/blog", null],
-  ["/contact", "2026-12-01"],
-  ["/privacy", "2026-12-01"],
+  ["/contact", "2026-12-11"],
+  ["/privacy", "2026-12-11"],
 ];
 
 const escapeXml = (value) =>

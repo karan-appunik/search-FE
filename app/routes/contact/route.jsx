@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Form, Link, data, useActionData, useNavigation } from "react-router";
 
-import { CONTACT_EMAIL, FONT_LINKS, SITE, SiteChrome } from "../../components/site/SiteChrome";
+import { CONTACT_EMAIL, FONT_LINKS, PageHero, SITE, SiteChrome } from "../../components/site/SiteChrome";
 import siteCss from "../../components/site/site.css?url";
 import { mailConfigured, sendContactConfirmation, sendContactToTeam } from "../../utils/mailer.server";
 import contactCss from "./contact.css?url";
@@ -159,10 +159,25 @@ export const links = () => [
   { rel: "stylesheet", href: contactCss },
 ];
 
+// Each card picks its topic in the form below.
 const CARDS = [
-  { icon: "🛠", title: "Support", text: "Help with setup, search results or your account." },
-  { icon: "🤝", title: "Partnerships", text: "Agencies, theme developers and partners." },
-  { icon: "💬", title: "Feedback", text: "Ideas to make Askmerce better? We read everything." },
+  { topic: "support", title: "Get help", text: "Setup, search results or anything that doesn't look right." },
+  { topic: "partnership", title: "Work with us", text: "Agencies, theme developers and partners." },
+  { topic: "feedback", title: "Share an idea", text: "Tell us what would make Askmerce better. We read everything." },
+  { topic: "privacy", title: "Privacy request", text: "Ask about, or ask us to delete, data we hold." },
+];
+
+const ICONS = {
+  support: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />,
+  partnership: <path d="M8 12l3 3 5-5M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z" />,
+  feedback: <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01" />,
+  privacy: <path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6zM9.5 12l2 2 3.5-3.5" />,
+};
+
+const STEPS = [
+  ["You send a message", "Tell us what you need. A store link helps if it's about your store."],
+  ["We reply by email", "Usually within 1 business day, from a real person."],
+  ["We sort it out together", "Setup, a search that looks wrong, or an idea — we follow it through."],
 ];
 
 // eslint-disable-next-line react/prop-types
@@ -194,36 +209,59 @@ export default function Contact() {
   const errors = result?.errors || {};
   const values = result?.values || {};
   const err = (name) => (errors[name] ? { "aria-invalid": true, "aria-describedby": `ct-${name}-error` } : {});
+  const [topic, setTopic] = useState(values.topic || "");
+
+  // A card picks the topic in the form and moves to the message box.
+  function pickTopic(value) {
+    setTopic(value);
+    const form = formRef.current;
+    if (form?.elements?.topic) form.elements.topic.value = value;
+    document.getElementById("ct-form-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => form?.elements?.message?.focus({ preventScroll: true }), 450);
+  }
 
   return (
-    <SiteChrome>
-      <main className="site-wrap">
-        <nav className="site-crumbs" aria-label="Breadcrumb">
-          <Link to="/">Askmerce</Link> / <span>Contact</span>
-        </nav>
+    <SiteChrome bleed>
+      <main>
+        <PageHero
+          className="ct-hero"
+          word="hello"
+          crumb="Contact"
+          title={<>Talk to <span className="accent">a real person.</span></>}
+          lead="Questions, a search that doesn't look right, or help getting set up? Send us a message — we read every one."
+        >
+          <ul className="ct-promise">
+            <li><span aria-hidden="true" />Reply within 1 business day</li>
+            <li><span aria-hidden="true" />Help with setup is free</li>
+            <li><span aria-hidden="true" />Real people, not bots</li>
+          </ul>
+        </PageHero>
 
-        <section className="site-hero">
-          <p className="site-eyebrow">Contact</p>
-          <h1>
-            Talk <span>to us.</span>
-          </h1>
-          <p className="site-lead">
-            Questions, feedback or need help with your store? We&apos;re here for you.
-          </p>
-        </section>
-
-        <div className="ct-cards">
-          {CARDS.map((card) => (
-            <div key={card.title} className="ct-card">
-              <span className="ct-icon" aria-hidden="true">{card.icon}</span>
-              <h2>{card.title}</h2>
-              <p>{card.text}</p>
-            </div>
-          ))}
-        </div>
+        <div className="site-wrap">
+          <div className="ct-cards" role="group" aria-label="What is your message about?">
+            {CARDS.map((card, i) => (
+              <button
+                key={card.topic}
+                type="button"
+                className={`ct-card reveal${topic === card.topic ? " on" : ""}`}
+                style={{ "--d": `${i * 0.08}s` }}
+                aria-pressed={topic === card.topic}
+                onClick={() => pickTopic(card.topic)}
+              >
+                <span className="ct-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    {ICONS[card.topic]}
+                  </svg>
+                </span>
+                <span className="ct-card-title">{card.title}</span>
+                <span className="ct-card-text">{card.text}</span>
+                <span className="ct-card-go" aria-hidden="true">Choose →</span>
+              </button>
+            ))}
+          </div>
 
         <div className="ct-layout">
-          <section className="ct-form-box" aria-labelledby="ct-form-title">
+          <section className="ct-form-box reveal" aria-labelledby="ct-form-title">
             <h2 id="ct-form-title">Send us a message</h2>
 
             {result?.ok ? (
@@ -245,11 +283,11 @@ export default function Contact() {
                 </div>
 
                 <div className="ct-row">
-                  <Field id="ct-store" label="Store URL (optional)" hint="e.g. yourstore.myshopify.com">
+                  <Field id="ct-store" label="Store website (optional)" hint="Helps us look at your search, e.g. yourstore.com">
                     <input id="ct-store" name="store" autoComplete="url" maxLength={200} defaultValue={values.store} />
                   </Field>
                   <Field id="ct-topic" label="Topic" error={errors.topic}>
-                    <select id="ct-topic" name="topic" defaultValue={values.topic || ""} required {...err("topic")}>
+                    <select id="ct-topic" name="topic" defaultValue={values.topic || ""} required onChange={(e) => setTopic(e.target.value)} {...err("topic")}>
                       <option value="" disabled>Choose a topic</option>
                       {Object.entries(TOPICS).map(([value, label]) => (
                         <option key={value} value={value}>{label}</option>
@@ -279,26 +317,39 @@ export default function Contact() {
 
                 <button type="submit" className="site-btn site-btn-lime ct-submit" disabled={sending}>
                   {sending ? "Sending…" : "Send message"}
+                  {!sending && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  )}
                 </button>
               </Form>
             )}
           </section>
 
           <aside className="ct-side">
-            <div className="ct-side-box">
-              <h2>Email us directly</h2>
-              <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-              <p className="ct-muted">We reply within 1 business day.</p>
+            <div className="ct-side-box ct-next reveal" style={{ "--d": ".1s" }}>
+              <h2>What happens next</h2>
+              <ol>
+                {STEPS.map(([title, text]) => (
+                  <li key={title}>
+                    <b>{title}</b>
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <div className="ct-side-box">
+            <div className="ct-side-box reveal" style={{ "--d": ".2s" }}>
+              <h2>Prefer email?</h2>
+              <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+              <p className="ct-muted">Same team, same reply time.</p>
+            </div>
+            <div className="ct-side-box ct-dark reveal" style={{ "--d": ".3s" }}>
               <h2>Already using Askmerce?</h2>
               <p className="ct-muted">Open Askmerce from your Shopify admin under <b>Apps</b> to manage search, Goals &amp; rules and Search questions.</p>
             </div>
-            <div className="ct-side-box">
-              <h2>Company</h2>
-              <p className="ct-muted">Askmerce is made by AppUnik.</p>
-            </div>
           </aside>
+        </div>
         </div>
       </main>
     </SiteChrome>

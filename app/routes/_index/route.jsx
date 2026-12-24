@@ -26,19 +26,23 @@ export const loader = async ({ request }) => {
 };
 
 const SITE = "https://askmerce.space";
-const TITLE = "Askmerce — Search that understands people";
+const TITLE = "Askmerce — AI Search for Shopify That Understands Shoppers";
 const DESCRIPTION =
-  "Askmerce lets shoppers search your Shopify store the way they talk — typos, everyday words and budgets — and shows the right products.";
+  "AI product search for Shopify. Shoppers search in their own words — different words, needs, budgets and typos — and find the right products.";
 const IMAGE = `${SITE}/og-image.png`;
 
 // Questions and answers from the page's "Good to know" section,
 // for search engines and AI answer tools. Keep in sync with
 // landing.html.
 const FAQ = [
+  ["What is Askmerce?", "Askmerce is an AI search app for Shopify stores. It lets shoppers search in their own words, with different words, needs, budgets or typos, and shows them matching products from your store."],
+  ["How is it different from normal store search?", "Normal search looks for the exact words a shopper types. Askmerce understands what they mean, so “couch” finds sofas and “gift for dad under $50” finds gifts in that price range."],
   ["Do I need to know how to code?", "No. Install the app and switch it on in your theme settings. Everything else happens automatically."],
   ["Will my store look different?", "No. Askmerce works inside the search bar your theme already has, so your design stays as it is."],
   ["What happens when I change products?", "Search updates automatically. New products, edits and stock changes are picked up on their own."],
   ["Can I choose what shows first?", "Yes. Goals & rules let you boost, lower or hide products in search results."],
+  ["What are search questions?", "Ready-made questions, such as “What's best for cold weather?”, that shoppers see when they open your search bar. One tap shows the matching products."],
+  ["Does Askmerce use my customers' data?", "No. Askmerce reads your product catalog only. It doesn't access your customers' names, emails, addresses or orders."],
   ["How much does it cost?", "Askmerce is free for now."],
   ["Where do I get help?", "Email us at support@appunik.com."],
 ];
