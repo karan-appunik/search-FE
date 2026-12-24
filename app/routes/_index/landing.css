@@ -505,9 +505,9 @@ html[data-theme="dark"] .tile .ic{color:var(--lime)}
 }
 
 /* ================= PROMISES ================= */
-.promises{padding:30px 0;border-bottom:1px solid var(--line)}
+.promises{padding:40px 0;background:var(--surface);border-bottom:1px solid var(--line)}
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px}
-.pitem{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.pitem{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 10px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
 .pitem b{font:700 20px/1.1 var(--display);letter-spacing:-.03em}
 .pitem span{color:var(--ink-3);font-weight:500;font-size:12px}
 .pitem:first-child{background:var(--lime);border-color:var(--lime);color:#0e1726}
@@ -536,7 +536,7 @@ html[data-theme="dark"] details a{color:var(--lime)}
 @media (max-width:760px){.faq{padding:44px 0}.faqlist{grid-template-columns:1fr}}
 
 /* ================= PRICING ================= */
-.pricing{padding:80px 0;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pricing{padding:80px 0 0;background:var(--surface);border-top:1px solid var(--line)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1040px;margin:0 auto}
 .plan{position:relative;display:flex;flex-direction:column;gap:16px;padding:32px 28px 28px;border-radius:var(--r-lg);background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow)}
 .plan.feat{border:2px solid var(--lime);background:linear-gradient(180deg,var(--lime-soft),var(--bg) 55%);box-shadow:var(--shadow)}
@@ -565,7 +565,7 @@ html[data-theme="dark"] .pfeat svg{color:var(--lime)}
 .pnote-grid b{color:var(--ink)}
 .pnote small{display:block;margin-top:14px;color:var(--ink-3);font-size:14px}
 @media (max-width:900px){
-  .pricing{padding:56px 0}
+  .pricing{padding:56px 0 0}
   .plans{grid-template-columns:1fr;max-width:460px}
   .pnote-grid{grid-template-columns:1fr;gap:12px}
   .ent{flex-direction:column;align-items:flex-start;padding:24px 22px}

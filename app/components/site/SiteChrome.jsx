@@ -86,9 +86,9 @@ export function SiteChrome({ children, bleed = false }) {
           </Link>
           {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
           <nav id="site-menu" className={`site-nav${menuOpen ? " open" : ""}`} aria-label="Main" onClick={closeMenu}>
-            <a href="/how-it-works">How it works</a>
             <a href="/compare">See the difference</a>
             <a href="/features">Features</a>
+            <a href="/how-it-works">How it works</a>
             <a href="/pricing">Pricing</a>
           </nav>
           <div className="site-navend">
