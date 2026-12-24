@@ -226,7 +226,7 @@ export default function BlogPost() {
                 <span className="bp-cta-logo" aria-hidden="true" />
                 <div>
                   <h2>Askmerce helps shoppers find the right products, whatever words they use.</h2>
-                  <p>AI search inside your Shopify theme&apos;s search bar. No code, free for now.</p>
+                  <p>AI search inside your Shopify theme&apos;s search bar. No code, with a free plan.</p>
                 </div>
                 <a className="site-btn site-btn-lime" href="/how-it-works">See how it works</a>
               </aside>

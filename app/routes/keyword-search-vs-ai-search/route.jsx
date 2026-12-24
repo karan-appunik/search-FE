@@ -279,7 +279,6 @@ export default function KeywordVsAi() {
       <main>
         <PageHero
           className="kv-hero"
-          word="search"
           crumb="Keyword search vs AI search"
           title={<>Keyword search reads words. <span className="accent">AI search reads people.</span></>}
           lead="Keyword search looks for the exact words a shopper types. AI search works out what they mean — the product, the need, who it's for and the budget — and shows what fits. Here's the difference, on real searches."
@@ -425,7 +424,7 @@ export default function KeywordVsAi() {
                 <b>{misses} of {TEST.length} missed</b>
                 <strong>{verdict[0]}</strong>
                 <span>{verdict[1]}</span>
-                {misses >= 3 && <a className="site-btn site-btn-lime site-btn-sm" href="/install">Try Askmerce on your store</a>}
+                {misses >= 3 && <a className="site-btn site-btn-lime site-btn-sm" href="https://apps.shopify.com/askmerce">Try Askmerce on your store</a>}
               </div>
             </div>
             <ul className="kv-checks">
@@ -481,7 +480,7 @@ export default function KeywordVsAi() {
                 <p>Askmerce adds AI search to Shopify stores. Shoppers search in their own words and find the right products. It reads your products, never changes them, and stays in sync on its own. You decide what shows first with Goals &amp; rules, and suggest ready-made Search questions under the bar.</p>
               </div>
               <div className="kv-askmerce-cta">
-                <a className="site-btn site-btn-lime" href="/install">Install Askmerce</a>
+                <a className="site-btn site-btn-lime" href="https://apps.shopify.com/askmerce">Get it on the Shopify App Store</a>
                 <a className="kv-link" href="/how-it-works">See how it works →</a>
               </div>
             </div>
@@ -509,11 +508,10 @@ export default function KeywordVsAi() {
         {/* ---------- CTA ---------- */}
         <section className="site-wrap">
           <div className="kv-cta reveal">
-            <span className="kv-ctaword" aria-hidden="true">meaning</span>
             <h2>Let shoppers search <span>the way they talk.</span></h2>
-            <p>Askmerce brings AI search to your Shopify theme&apos;s search bar. No code, free for now.</p>
+            <p>Askmerce brings AI search to your Shopify theme&apos;s search bar. No code, with a free plan.</p>
             <div className="kv-ctas">
-              <a className="site-btn site-btn-lime" href="/install">Get Askmerce</a>
+              <a className="site-btn site-btn-lime" href="https://apps.shopify.com/askmerce">Get it on the Shopify App Store</a>
               <a className="site-btn site-btn-glass" href="/compare">See it on the home page</a>
             </div>
           </div>

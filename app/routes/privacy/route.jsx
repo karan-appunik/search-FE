@@ -7,7 +7,7 @@ import privacyCss from "./privacy.css?url";
 // Public privacy policy (askmerce.space/privacy), linked from every
 // page footer and used as the App Store listing's policy URL. Keep
 // the wording accurate to what the app and the website really do.
-const EMAIL = "support@appunik.com";
+const EMAIL = "hello@appunik.com";
 const TITLE = "Privacy Policy — Askmerce";
 const DESCRIPTION = "How Askmerce by AppUnik collects, uses and protects information.";
 
@@ -229,7 +229,6 @@ export default function Privacy() {
       <main>
         <PageHero
           className="pp-hero"
-          word="privacy"
           crumb="Privacy policy"
           title="Privacy Policy"
           lead="In short: Askmerce reads your products to power search. It doesn't collect shoppers' personal details, and we never sell data."

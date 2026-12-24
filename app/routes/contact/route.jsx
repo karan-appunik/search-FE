@@ -225,7 +225,6 @@ export default function Contact() {
       <main>
         <PageHero
           className="ct-hero"
-          word="hello"
           crumb="Contact"
           title={<>Talk to <span className="accent">a real person.</span></>}
           lead="Questions, a search that doesn't look right, or help getting set up? Send us a message — we read every one."

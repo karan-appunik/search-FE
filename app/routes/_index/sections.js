@@ -4,6 +4,7 @@ export const LANDING_SECTIONS = {
   compare: "compare",
   features: "features",
   "how-it-works": "walkthrough",
+  pricing: "pricing",
   install: "install",
 };
 

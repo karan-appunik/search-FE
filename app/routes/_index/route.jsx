@@ -26,9 +26,9 @@ export const loader = async ({ request }) => {
 };
 
 const SITE = "https://askmerce.space";
-const TITLE = "Askmerce — AI Search for Shopify That Understands Shoppers";
+const TITLE = "Askmerce: AI search app for Shopify stores";
 const DESCRIPTION =
-  "AI product search for Shopify. Shoppers search in their own words — different words, needs, budgets and typos — and find the right products.";
+  "Askmerce is an AI search app for Shopify stores. Add it to your store's search bar so shoppers can search in their own words and find the right products. Free plan available.";
 const IMAGE = `${SITE}/og-image.png`;
 
 // Questions and answers from the page's "Good to know" section,
@@ -43,8 +43,8 @@ const FAQ = [
   ["Can I choose what shows first?", "Yes. Goals & rules let you boost, lower or hide products in search results."],
   ["What are search questions?", "Ready-made questions, such as “What's best for cold weather?”, that shoppers see when they open your search bar. One tap shows the matching products."],
   ["Does Askmerce use my customers' data?", "No. Askmerce reads your product catalog only. It doesn't access your customers' names, emails, addresses or orders."],
-  ["How much does it cost?", "Askmerce is free for now."],
-  ["Where do I get help?", "Email us at support@appunik.com."],
+  ["How much does it cost?", "Askmerce has a free plan with 500 AI searches a month. Paid plans start at $19 a month with a 7-day free trial."],
+  ["Where do I get help?", "Email us at hello@appunik.com."],
 ];
 
 export const meta = () => [
@@ -77,7 +77,7 @@ export const meta = () => [
           "@type": "Organization",
           "@id": `${SITE}/#org`,
           name: "AppUnik",
-          email: "support@appunik.com",
+          email: "hello@appunik.com",
         },
         {
           "@type": "SoftwareApplication",
@@ -87,7 +87,13 @@ export const meta = () => [
           description: DESCRIPTION,
           applicationCategory: "BusinessApplication",
           operatingSystem: "Shopify",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          offers: {
+            "@type": "AggregateOffer",
+            lowPrice: "0",
+            highPrice: "49",
+            priceCurrency: "USD",
+            offerCount: 3,
+          },
           publisher: { "@id": `${SITE}/#org` },
         },
         {
