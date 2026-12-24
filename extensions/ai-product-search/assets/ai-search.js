@@ -351,7 +351,57 @@
   // PATCH SHOPIFY PREDICTIVE SEARCH
   // =========================================================
 
+  /*
+   * The store has used its monthly searches: step aside, so the
+   * theme's own Shopify search works again on this page (dropdown,
+   * Enter and results page), as if this app were switched off.
+   */
+  function useNativeSearch() {
+    if (runtime.nativeSearch) {
+      return;
+    }
+
+    runtime.nativeSearch = true;
+
+    trackedInputs.forEach(input => {
+      const state = getState(input);
+      const { host } = state;
+
+      cancelState(state);
+      state.mode = "idle";
+      state.lastStartedQuery = "";
+
+      if (host && state.nativeMethodsPatched) {
+        if (state.originalOnChange) {
+          host.onChange = state.originalOnChange;
+        }
+
+        if (state.originalGetSearchResults) {
+          host.getSearchResults = state.originalGetSearchResults;
+        }
+      }
+
+      // Take our own "Looking for best result..." away.
+      if (state.statusText || state.markup) {
+        state.statusText = "";
+        state.markup = "";
+        clearResultArea(input);
+      }
+
+      input.removeAttribute("aria-busy");
+
+      // Let the theme search for what is already typed.
+      if (document.activeElement === input && String(input.value || "").trim()) {
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+  }
+
   function patchPredictiveHost(input) {
+    if (runtime.nativeSearch) {
+      return;
+    }
+
     const host = getPredictiveHost(input);
     const state = getState(input);
 
@@ -519,7 +569,7 @@
 
     // Preview and final searches must never share cache/in-flight results.
     const cacheKey =
-      `${mode}:${normalizedQuery}`;
+      `${mode}${state.ask ? ":ask" : ""}:${normalizedQuery}`;
 
 
     /*
@@ -631,7 +681,8 @@
       `/${APP_PROXY_PATH}/search?q=` +
       encodeURIComponent(query) +
       "&mode=" +
-      encodeURIComponent(mode);
+      encodeURIComponent(mode) +
+      (state.ask ? "&ask=1" : "");
 
 
     const promise =
@@ -674,6 +725,12 @@
 
         const result =
           await response.json();
+
+
+        if (result?.native) {
+          useNativeSearch();
+          return result;
+        }
 
 
 
@@ -2335,6 +2392,10 @@ function showStatus(
   }
 
   function useLocalCatalog(data) {
+    if (data?.native) {
+      useNativeSearch();
+    }
+
     if (data?.enabled === true && Array.isArray(data.products)) {
       localCatalog.items = data.products
         .map(prepareLocalItem)
@@ -2378,6 +2439,12 @@ function showStatus(
       .catch(() => ({ enabled: false }))
       .then(data => {
         useLocalCatalog(data);
+
+        // "Use Shopify's search" is not saved: after an upgrade or a
+        // new month, the next page load asks again.
+        if (data?.native) {
+          return;
+        }
 
         try {
           window.sessionStorage.setItem(
@@ -2682,6 +2749,7 @@ function showStatus(
 
     if (
       !result ||
+      result.native ||
       id !== state.request ||
       cleanQuery !== String(input.value || "").trim()
     ) {
@@ -3200,6 +3268,10 @@ function showStatus(
   }
 
   function getSearchQuestions() {
+    if (runtime.nativeSearch) {
+      return null;
+    }
+
     if (!searchQuestionsConfig) {
       searchQuestionsConfig = readSearchQuestions();
     }
@@ -4125,7 +4197,8 @@ function showStatus(
      * the shopper cancels it: Escape, or typing a different
      * search.
      */
-    const lane = { request: 0, controller: null, query: question, cancelled: false };
+    // ask: the backend always answers suggested questions with AI.
+    const lane = { request: 0, controller: null, query: question, cancelled: false, ask: true };
     state.questionLane = lane;
 
     const cancel = () => {
@@ -4305,6 +4378,10 @@ function showStatus(
     input.addEventListener(
       "input",
       event => {
+        if (runtime.nativeSearch) {
+          return;
+        }
+
         const query = String(input.value || "").trim();
 
         if (!query) {
@@ -4630,7 +4707,7 @@ function showStatus(
 
     state.submitLane = null;
 
-    if (failed) {
+    if (failed || result?.native) {
       window.location.assign(searchResultsUrl(form, query));
       return;
     }
@@ -4685,6 +4762,7 @@ function showStatus(
         event.target;
 
       if (
+        runtime.nativeSearch ||
         !form ||
         form.tagName !==
           "FORM"
@@ -4755,6 +4833,7 @@ function showStatus(
     "keydown",
     event => {
       if (
+        runtime.nativeSearch ||
         event.key !== "Enter" ||
         event.isComposing ||
         event.defaultPrevented ||

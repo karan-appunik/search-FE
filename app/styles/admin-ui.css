@@ -2558,3 +2558,154 @@ body {
     margin-left: 0;
   }
 }
+
+/* ---------- Plans ---------- */
+
+.plans-usages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.plans-usage__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--ui-text-2);
+}
+
+.plans-usage__head strong {
+  color: var(--ui-text);
+}
+
+.plans-usage__fill--full {
+  background: var(--ui-warning);
+}
+
+.plans-usage__note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ui-warning);
+}
+
+.plans-switch {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ui-border);
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.plans-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.plans-card--current {
+  border-color: var(--brand-ink);
+}
+
+.plans-card__name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ui-text);
+}
+
+.plans-card__price {
+  margin: 6px 0 14px;
+  font-family: var(--ui-font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ui-text);
+}
+
+.plans-card__price span {
+  font-family: var(--ui-font);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ui-muted);
+}
+
+.plans-card__list {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ui-text-2);
+}
+
+.plans-card__list strong {
+  color: var(--ui-text);
+}
+
+.plans-card > .ui-btn,
+.plans-card__current {
+  margin: auto 0 0;
+}
+
+.plans-card__current {
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ui-text);
+}
+
+.plans-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plans-contact > div {
+  flex: 1 1 320px;
+}
+
+.plans-contact p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ui-text-2);
+}
+
+.plans-counts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 20px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ui-text-2);
+}
+
+.plans-counts dt {
+  font-weight: 600;
+  color: var(--ui-text);
+}
+
+.plans-counts dd {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .plans-counts {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .plans-counts dd {
+    margin-bottom: 8px;
+  }
+}
