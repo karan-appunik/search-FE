@@ -36,32 +36,6 @@ export function startLanding() {
     stops.push(function(){ window.removeEventListener("scroll", onScroll); document.removeEventListener("keydown", onKey); });
   })();
 
-  /* ---------- hero: floating labels follow the pointer (desktop only) ---------- */
-  (function(){
-    var hero = document.getElementById("top");
-    var fine = window.matchMedia("(pointer: fine)").matches;
-    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(!hero || !fine || calm) return;
-    var items = hero.querySelectorAll("[data-depth]"), tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-    function frame(){
-      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-      items.forEach(function(el){
-        var d = +el.dataset.depth;
-        var extra = el.classList.contains("bigword") ? "translateX(-50%) " : "";
-        el.style.transform = extra + "translate3d(" + (cx * d * 40).toFixed(1) + "px," + (cy * d * 30).toFixed(1) + "px,0)";
-      });
-      raf = (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) ? requestAnimationFrame(frame) : 0;
-    }
-    function onMove(e){
-      var r = hero.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - 0.5;
-      ty = (e.clientY - r.top) / r.height - 0.5;
-      if(!raf) raf = requestAnimationFrame(frame);
-    }
-    hero.addEventListener("pointermove", onMove);
-    stops.push(function(){ hero.removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); });
-  })();
-
   (function(){
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var tint = {
