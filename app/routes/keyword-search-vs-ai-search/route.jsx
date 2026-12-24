@@ -281,7 +281,7 @@ export default function KeywordVsAi() {
           className="kv-hero"
           crumb="Keyword search vs AI search"
           title={<>Keyword search reads words. <span className="accent">AI search reads people.</span></>}
-          lead="Keyword search looks for the exact words a shopper types. AI search works out what they mean — the product, the need, who it's for and the budget — and shows what fits. Here's the difference, on real searches."
+          lead="Keyword search matches the exact words a shopper types. AI search understands what they mean and shows what fits."
         >
           <div className="kv-ctas">
             <a className="site-btn site-btn-lime" href="#lab">
@@ -290,6 +290,10 @@ export default function KeywordVsAi() {
             </a>
             <a className="site-btn site-btn-glass" href="#test">Test your own store</a>
           </div>
+          <p className="kv-hint">
+            Don&apos;t have a Shopify store yet?{" "}
+            <a href="https://www.shopify.com/free-trial" target="_blank" rel="noopener noreferrer">Create one on Shopify</a>
+          </p>
         </PageHero>
 
         {/* ---------- search lab ---------- */}

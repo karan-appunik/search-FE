@@ -1,12 +1,12 @@
 /* Contact page. Uses the site.css tokens. */
 
-.ct-hero { padding-bottom: 150px; }
+.ct-hero { padding-bottom: 100px; }
 .ct-promise { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; color: #aeb8c8; }
 .ct-promise li { display: inline-flex; align-items: center; gap: 9px; }
 .ct-promise span { width: 18px; height: 18px; border-radius: 50%; background: var(--s-lime) no-repeat center/11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1726' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"); }
 
 /* topic cards: overlap the hero, pick the form's topic */
-.ct-cards { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: -110px 0 32px; }
+.ct-cards { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: -70px 0 24px; }
 .ct-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; padding: 22px; border-radius: 24px; background: var(--s-card); color: var(--s-ink); border: 1.5px solid var(--s-line); box-shadow: var(--s-shadow); font: inherit; cursor: pointer; transition: transform .3s var(--s-ease), border-color .25s, box-shadow .3s, opacity .9s var(--s-ease); }
 .ct-card:hover { transform: translateY(-4px); border-color: var(--s-ink-3); }
 .site-page.rv .ct-card.reveal.in:hover { transform: translateY(-4px); }
@@ -93,8 +93,8 @@ html[data-theme="dark"] .ct-error { color: #f87171; }
   .ct-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .ct-hero { padding-bottom: 120px; }
-  .ct-cards { margin-top: -90px; }
+  .ct-hero { padding-bottom: 84px; }
+  .ct-cards { margin-top: -56px; }
   .ct-cards { gap: 10px; }
   .ct-card { padding: 16px; border-radius: 20px; }
   .ct-icon { width: 40px; height: 40px; }

@@ -10,7 +10,7 @@ import { ThemeScript, ThemeToggle } from "../theme/Theme";
 // home page: floating glass top bar, mobile menu, four-column
 // footer. Styles: site.css (load it in the page's links()).
 export const SITE = "https://askmerce.space";
-export const CONTACT_EMAIL = "krusha@try.askmerce.space";
+export const CONTACT_EMAIL = "hello@appunik.com";
 export const COMPARE_PATH = "/keyword-search-vs-ai-search";
 
 export const FONT_LINKS = [
@@ -120,13 +120,6 @@ export function SiteChrome({ children, bleed = false }) {
             </Link>
             <p>AI search for Shopify stores. Shoppers search in their own words and find the products they want.</p>
           </div>
-          <nav className="site-foot-col" aria-label="Product">
-            <b>Product</b>
-            <a href="/how-it-works">How it works</a>
-            <a href="/compare">See the difference</a>
-            <a href="/features">Features</a>
-            <a href="/pricing">Pricing</a>
-          </nav>
           <nav className="site-foot-col" aria-label="Resources">
             <b>Resources</b>
             <Link to="/blog">Blog</Link>
