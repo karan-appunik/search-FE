@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 
 import { FONT_LINKS, PageHero, SITE, SiteChrome } from "../../components/site/SiteChrome";
 import siteCss from "../../components/site/site.css?url";
@@ -30,13 +29,6 @@ export const links = () => [
 ];
 
 // The short version. Each point is covered in full below.
-const GLANCE = [
-  ["Reads, never changes", "The app reads your products and stock to power search. It doesn't edit them."],
-  ["No shopper personal data", "No names, emails, addresses, orders or payment details."],
-  ["Never sold", "Store data isn't sold or shared for advertising."],
-  ["Deleted after uninstall", "Removed when Shopify asks us to, about 48 hours after uninstall."],
-];
-
 const SECTIONS = [
   {
     id: "introduction",
@@ -198,32 +190,7 @@ const SECTIONS = [
   },
 ];
 
-// Highlights the section being read in the side list.
-function useActiveSection() {
-  const [active, setActive] = useState(SECTIONS[0].id);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return undefined;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-110px 0px -60% 0px" },
-    );
-    SECTIONS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, []);
-
-  return active;
-}
-
 export default function Privacy() {
-  const active = useActiveSection();
-
   return (
     <SiteChrome bleed>
       <main>
@@ -242,35 +209,14 @@ export default function Privacy() {
         </PageHero>
 
         <div className="site-wrap">
-          <section className="pp-glance" aria-label="At a glance">
-            {GLANCE.map(([title, text], i) => (
-              <div key={title} className="pp-glance-card reveal" style={{ "--d": `${i * 0.08}s` }}>
-                <span className="pp-tick" aria-hidden="true" />
-                <b>{title}</b>
-                <span>{text}</span>
-              </div>
+          <article className="pp-doc">
+            {SECTIONS.map(({ id, title, body }) => (
+              <section key={id} id={id} className="pp-sec">
+                <h2>{title}</h2>
+                {body}
+              </section>
             ))}
-          </section>
-
-          <div className="pp-layout">
-            <nav className="pp-toc" aria-label="On this page">
-              <b>On this page</b>
-              {SECTIONS.map(({ id, title }) => (
-                <a key={id} href={`#${id}`} className={active === id ? "on" : undefined} aria-current={active === id ? "true" : undefined}>
-                  {title}
-                </a>
-              ))}
-            </nav>
-
-            <article className="pp-doc">
-              {SECTIONS.map(({ id, title, body }) => (
-                <section key={id} id={id} className="pp-sec">
-                  <h2>{title}</h2>
-                  {body}
-                </section>
-              ))}
-            </article>
-          </div>
+          </article>
         </div>
       </main>
     </SiteChrome>

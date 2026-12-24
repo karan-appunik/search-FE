@@ -176,6 +176,8 @@ html[data-theme="dark"] .why .spark{color:var(--lime) !important}
 .sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;max-width:820px;margin:0 auto 30px}
 .sec-head p:not(.eyebrow){font-size:18px;color:var(--ink-2);max-width:620px}
 .sec-head.left{align-items:flex-start;text-align:left;margin-left:0;max-width:none}
+.compare .sec-head{max-width:1000px}
+.compare .sec-head h2{font-size:clamp(22px,6.2vw,62px);white-space:nowrap}
 
 /* ================= UNDERSTAND ================= */
 .understand{padding:var(--section-y) 0}
