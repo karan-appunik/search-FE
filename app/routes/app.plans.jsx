@@ -41,11 +41,12 @@ export const loader = async ({ request }) => {
   });
 
   const store = session.shop.replace(".myshopify.com", "");
-  // Must equal the app handle shown in the Partner Dashboard / Dev
-  // Dashboard (app > Configuration > App handle), or this link opens
-  // the wrong page. SHOPIFY_APP_HANDLE overrides the fallback.
+  // Must equal the live app's handle (the part after /apps/ in the
+  // Shopify admin address), or Shopify shows a 404 instead of the plan
+  // page. The live Askmerce app is "askmerce-1" ("askmerce" was taken).
+  // SHOPIFY_APP_HANDLE overrides it, e.g. for the dev app.
   // eslint-disable-next-line no-undef
-  const appHandle = process.env.SHOPIFY_APP_HANDLE || "askmerce";
+  const appHandle = process.env.SHOPIFY_APP_HANDLE || "askmerce-1";
 
   return {
     shop: session.shop,
