@@ -159,21 +159,6 @@ export const links = () => [
   { rel: "stylesheet", href: contactCss },
 ];
 
-// Each card picks its topic in the form below.
-const CARDS = [
-  { topic: "support", title: "Get help", text: "Setup, search results or anything that doesn't look right." },
-  { topic: "partnership", title: "Work with us", text: "Agencies, theme developers and partners." },
-  { topic: "feedback", title: "Share an idea", text: "Tell us what would make Askmerce better. We read everything." },
-  { topic: "privacy", title: "Privacy request", text: "Ask about, or ask us to delete, data we hold." },
-];
-
-const ICONS = {
-  support: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />,
-  partnership: <path d="M8 12l3 3 5-5M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z" />,
-  feedback: <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01" />,
-  privacy: <path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6zM9.5 12l2 2 3.5-3.5" />,
-};
-
 const STEPS = [
   ["You send a message", "Tell us what you need. A store link helps if it's about your store."],
   ["We reply by email", "Usually within 1 business day, from a real person."],
@@ -209,17 +194,6 @@ export default function Contact() {
   const errors = result?.errors || {};
   const values = result?.values || {};
   const err = (name) => (errors[name] ? { "aria-invalid": true, "aria-describedby": `ct-${name}-error` } : {});
-  const [topic, setTopic] = useState(values.topic || "");
-
-  // A card picks the topic in the form and moves to the message box.
-  function pickTopic(value) {
-    setTopic(value);
-    const form = formRef.current;
-    if (form?.elements?.topic) form.elements.topic.value = value;
-    document.getElementById("ct-form-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.setTimeout(() => form?.elements?.message?.focus({ preventScroll: true }), 450);
-  }
-
   return (
     <SiteChrome bleed>
       <main>
@@ -237,28 +211,6 @@ export default function Contact() {
         </PageHero>
 
         <div className="site-wrap">
-          <div className="ct-cards" role="group" aria-label="What is your message about?">
-            {CARDS.map((card, i) => (
-              <button
-                key={card.topic}
-                type="button"
-                className={`ct-card reveal${topic === card.topic ? " on" : ""}`}
-                style={{ "--d": `${i * 0.08}s` }}
-                aria-pressed={topic === card.topic}
-                onClick={() => pickTopic(card.topic)}
-              >
-                <span className="ct-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    {ICONS[card.topic]}
-                  </svg>
-                </span>
-                <span className="ct-card-title">{card.title}</span>
-                <span className="ct-card-text">{card.text}</span>
-                <span className="ct-card-go" aria-hidden="true">Choose →</span>
-              </button>
-            ))}
-          </div>
-
         <div className="ct-layout">
           <section className="ct-form-box reveal" aria-labelledby="ct-form-title">
             <h2 id="ct-form-title">Send us a message</h2>
@@ -286,7 +238,7 @@ export default function Contact() {
                     <input id="ct-store" name="store" autoComplete="url" maxLength={200} defaultValue={values.store} />
                   </Field>
                   <Field id="ct-topic" label="Topic" error={errors.topic}>
-                    <select id="ct-topic" name="topic" defaultValue={values.topic || ""} required onChange={(e) => setTopic(e.target.value)} {...err("topic")}>
+                    <select id="ct-topic" name="topic" defaultValue={values.topic || ""} required {...err("topic")}>
                       <option value="" disabled>Choose a topic</option>
                       {Object.entries(TOPICS).map(([value, label]) => (
                         <option key={value} value={value}>{label}</option>

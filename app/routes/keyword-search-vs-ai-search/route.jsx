@@ -6,15 +6,15 @@ import siteCss from "../../components/site/site.css?url";
 import pageCss from "./kv.css?url";
 
 // askmerce.space/keyword-search-vs-ai-search — a plain-language guide
-// to the two kinds of store search, with a live "search lab", a
-// 5-minute self-test and an honest table. Replaces the old
+// to the two kinds of store search, with a live "search lab" and
+// an honest table. Replaces the old
 // /shopify-search-vs-askmerce page (that URL redirects here).
 // Keep claims fair: the examples use a made-up store, and keyword
 // search is described in general, not as any one platform.
 const URL = `${SITE}${COMPARE_PATH}`;
 const TITLE = "Keyword Search vs AI Search for Shopify Stores: The Difference";
 const DESCRIPTION =
-  "Keyword search matches the words shoppers type. AI search understands what they mean. See both on real searches, test your own store in 5 minutes, and learn when each one is enough.";
+  "Keyword search matches the words shoppers type. AI search understands what they mean. See both on real searches and learn when each one is enough.";
 const PUBLISHED = "2026-12-11";
 
 // Search lab: one made-up store, five searches, two ways to read them.
@@ -107,15 +107,6 @@ const TABLE = [
   ["Choosing what shows first", "Boost, demote, hide", [1, "Possible with manual setup"], [2, "Yes, with rules"]],
 ];
 
-const TEST = [
-  ["Another name for a product", "Search a word your shoppers use that isn't in your titles — like “couch” if you sell sofas."],
-  ["A need, not a product", "Describe a problem — like “something to keep coffee hot”."],
-  ["A person or occasion", "Try “gift for mum” or “present for a 10 year old”."],
-  ["A budget", "Add a price — like “jacket under $100”."],
-  ["A typo", "Misspell a best-seller by one or two letters."],
-  ["A full sentence", "Type it the way you'd ask a shop assistant."],
-];
-
 const FAQ = [
   [
     "What is the difference between keyword search and AI search?",
@@ -130,20 +121,12 @@ const FAQ = [
     "Usually not. AI search understands that a couch is a sofa or that “trainers” and “sneakers” are the same thing, so you don't have to keep a list of every word your shoppers might use.",
   ],
   [
-    "How can I tell if my Shopify store needs AI search?",
-    "Try the 5-minute test on this page. Search your own store with another name for a product, a need, a budget and a full sentence. If several come back empty or wrong, your shoppers are seeing the same thing.",
-  ],
-  [
     "Can I still choose which products show first?",
     "Yes. With Askmerce you can boost, push down or hide products with Goals & rules, so search follows your priorities, such as new arrivals or items in stock.",
   ],
   [
     "Does AI search change how my store looks?",
     "With Askmerce, no. It works inside the search bar your theme already has, and you switch it on in your theme settings — no code needed.",
-  ],
-  [
-    "Will AI search slow down my store?",
-    "Askmerce does its work on its own servers, and only when a shopper searches. Your product pages, cart and checkout are not changed.",
   ],
   [
     "Does AI search change my products?",
@@ -263,16 +246,7 @@ const MARK = { 2: "yes", 1: "partly", 0: "no" };
 export default function KeywordVsAi() {
   const [index, setIndex] = useState(0);
   const [labRef, stopAuto] = useAutoPlay(LAB.length, setIndex);
-  const [missed, setMissed] = useState(() => TEST.map(() => false));
   const item = LAB[index];
-  const misses = missed.filter(Boolean).length;
-
-  const verdict =
-    misses === 0
-      ? ["Tick any search your store got wrong.", "Your score shows up here."]
-      : misses <= 2
-        ? ["Some shoppers are slipping through.", "A few common kinds of search come back empty or wrong on your store."]
-        : ["Many of your shoppers search like this.", "Your search is reading words, not meaning. This is where AI search helps most."];
 
   return (
     <SiteChrome bleed>
@@ -284,16 +258,11 @@ export default function KeywordVsAi() {
           lead="Keyword search matches the exact words a shopper types. AI search understands what they mean and shows what fits."
         >
           <div className="kv-ctas">
-            <a className="site-btn site-btn-lime" href="#lab">
-              Try the search lab
+            <a className="site-btn site-btn-lime" href="https://apps.shopify.com/askmerce">
+              Get it on the Shopify App Store
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>
-            <a className="site-btn site-btn-glass" href="#test">Test your own store</a>
           </div>
-          <p className="kv-hint">
-            Don&apos;t have a Shopify store yet?{" "}
-            <a href="https://www.shopify.com/free-trial" target="_blank" rel="noopener noreferrer">Create one on Shopify</a>
-          </p>
         </PageHero>
 
         {/* ---------- search lab ---------- */}
@@ -413,80 +382,6 @@ export default function KeywordVsAi() {
                   <span role="cell" data-label="AI search"><i className={`kv-mark ${MARK[ai[0]]}`} aria-hidden="true" />{ai[1]}</span>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- self test ---------- */}
-        <section id="test" className="kv-test" aria-labelledby="kv-test-title">
-          <div className="site-wrap kv-test-grid">
-            <div className="kv-test-head reveal">
-              <h2 id="kv-test-title">Is your store&apos;s search losing shoppers?</h2>
-              <p>Open your store in another tab and try these six searches. Tick each one that comes back empty or shows the wrong products.</p>
-              <div className={`kv-score s${Math.min(misses, 3)}`} aria-live="polite">
-                <div className="kv-meter"><span style={{ width: `${(misses / TEST.length) * 100}%` }} /></div>
-                <b>{misses} of {TEST.length} missed</b>
-                <strong>{verdict[0]}</strong>
-                <span>{verdict[1]}</span>
-                {misses >= 3 && <a className="site-btn site-btn-lime site-btn-sm" href="https://apps.shopify.com/askmerce">Try Askmerce on your store</a>}
-              </div>
-            </div>
-            <ul className="kv-checks">
-              {TEST.map(([title, how], i) => (
-                <li key={title} className="reveal" style={{ "--d": `${i * 0.06}s` }}>
-                  <label className={missed[i] ? "on" : undefined}>
-                    <input
-                      type="checkbox"
-                      checked={missed[i]}
-                      onChange={() => setMissed((m) => m.map((v, j) => (j === i ? !v : v)))}
-                    />
-                    <span className="kv-box" aria-hidden="true" />
-                    <span className="kv-ctext">
-                      <b>{title}</b>
-                      <span>{how}</span>
-                    </span>
-                    <span className="kv-flag" aria-hidden="true">Missed</span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ---------- when each is enough ---------- */}
-        <section className="kv-fit" aria-labelledby="kv-fit-title">
-          <div className="site-wrap">
-            <div className="kv-head reveal">
-              <h2 id="kv-fit-title">Which one does your store need?</h2>
-            </div>
-            <div className="kv-fit-grid">
-              <div className="kv-fit-card reveal">
-                <h3>Keyword search is often enough when…</h3>
-                <ul>
-                  <li>Your catalog is small and product names are obvious</li>
-                  <li>Shoppers search by model number, SKU or part code</li>
-                  <li>Most searches already return the right products</li>
-                </ul>
-              </div>
-              <div className="kv-fit-card kv-fit-ai reveal" style={{ "--d": ".12s" }}>
-                <h3>AI search pays off when…</h3>
-                <ul>
-                  <li>Shoppers use their own words for your products</li>
-                  <li>People shop for a need, an occasion or a person</li>
-                  <li>Searches include budgets, sizes or “for…”</li>
-                  <li>You see searches with no results in your reports</li>
-                </ul>
-              </div>
-            </div>
-            <div className="kv-askmerce reveal">
-              <div>
-                <h3>AI search that lives in your theme&apos;s search bar.</h3>
-                <p>Askmerce adds AI search to Shopify stores. Shoppers search in their own words and find the right products. It reads your products, never changes them, and stays in sync on its own. You decide what shows first with Goals &amp; rules, and suggest ready-made Search questions under the bar.</p>
-              </div>
-              <div className="kv-askmerce-cta">
-                <a className="site-btn site-btn-lime" href="https://apps.shopify.com/askmerce">Get it on the Shopify App Store</a>
-                <a className="kv-link" href="/how-it-works">See how it works →</a>
-              </div>
             </div>
           </div>
         </section>

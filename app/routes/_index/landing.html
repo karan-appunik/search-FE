@@ -43,57 +43,26 @@
 <main>
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true">
-    <span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span>
-    <span class="gridlines"></span>
-  </div>
-
+  <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div><div class="orb c" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <p class="kicker reveal"><svg width="18" height="18" aria-hidden="true"><use href="#i-bag"/></svg>A Shopify app for store owners</p>
-    <h1 class="reveal" style="--d:.08s">Search that <span class="accent">understands people.</span></h1>
-    <p class="lead reveal" style="--d:.16s">Add AI search to your Shopify store's search bar. Your shoppers type the way they talk, and Askmerce shows them the right products.</p>
-    <div class="ctas reveal" style="--d:.24s">
+    <h1 class="reveal">Search that <span>understands people.</span></h1>
+    <p class="lead reveal" style="--d:.08s">Shoppers type the way they talk. Askmerce shows them the right products.</p>
+    <div class="ctas reveal" style="--d:.16s">
       <a class="btn btn-lime" href="https://apps.shopify.com/askmerce">Install on Shopify<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-glass" href="/compare">See it in action</a>
+      <a class="btn btn-ghost" href="/compare">See the difference</a>
     </div>
-    <ul class="assure reveal" style="--d:.32s" aria-label="Highlights">
-      <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>For Shopify stores</li>
-      <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>No code</li>
-      <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Works in your theme</li>
-      <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Free plan available</li>
-    </ul>
 
-    <div class="demo reveal" style="--d:.4s">
-      <div class="browser" aria-hidden="true">
-        <div class="browser-bar"><i></i><i></i><i></i><span class="url"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>yourstore.myshopify.com</span></div>
-        <div class="browser-body">
-      <div class="morph" aria-hidden="true">
+    <div class="morph" aria-hidden="true">
         <div class="morph-bar">
           <svg class="morph-icon" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <span class="morph-text"><span id="heroQ"></span><span class="caret"></span></span>
+          <span class="morph-text"><span id="heroQ">warm jacket for snowy hikes</span><span class="caret"></span></span>
           <span class="morph-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </div>
-      <div class="why" id="heroWhy" aria-live="polite"></div>
-      <div class="hero-results" id="heroResults" aria-hidden="true"></div>
-        </div>
-      </div>
-    </div>
+      <div class="why" id="heroWhy" aria-live="polite"><svg class="spark" style="color:var(--lime-deep)"><use href="#i-spark"/></svg>Matched warmth, outdoor use and weather</div>
+      <div class="hero-results" id="heroResults" aria-hidden="true"><div class="hcard show"><span class="thumb" style="background:var(--sky-soft);color:var(--sky)"><svg width="28" height="28"><use href="#i-jacket"/></svg></span><div><b>Insulated hiking anorak</b><span>$139</span></div></div><div class="hcard show"><span class="thumb" style="background:var(--violet-soft);color:var(--violet)"><svg width="28" height="28"><use href="#i-jacket"/></svg></span><div><b>Waterproof down jacket</b><span>$129</span></div></div><div class="hcard show"><span class="thumb" style="background:var(--mint-soft);color:var(--mint)"><svg width="28" height="28"><use href="#i-jacket"/></svg></span><div><b>Fleece-lined shell</b><span>$98</span></div></div></div>
   </div>
-  <a class="scrollcue" href="#compare" aria-label="Scroll to learn more"><span></span></a>
 </header>
-
-<!-- ================= HOW YOU GET IT ================= -->
-<section class="getit" aria-label="How you get Askmerce">
-  <div class="wrap">
-    <ol class="gsteps">
-      <li><span class="gn">1</span>Install from the Shopify App Store</li>
-      <li><span class="gn">2</span>Turn it on in your theme</li>
-      <li><span class="gn">3</span>Shoppers get AI search</li>
-    </ol>
-    <p class="gnote">It's not a phone app. It works on your Shopify store's website.</p>
-  </div>
-</section>
 
 <!-- ================= COMPARISON ================= -->
 <section class="compare" id="compare">
@@ -436,14 +405,7 @@
       </div>
     </div>
 
-    <div class="pnote reveal">
-      <h3>What counts as a search?</h3>
-      <div class="pnote-grid">
-        <p><b>AI search</b> is a search that describes a need, a person, a budget or something to avoid, such as “gift for dad” or “shoes under $80”. Suggested questions count too, and so do plain searches only AI could answer.</p>
-        <p><b>Keyword search</b> uses product words that match your catalog, such as “blue running shoes”.</p>
-      </div>
-      <small>Prices are in USD and billed through Shopify.</small>
-    </div>
+    <p class="pnote reveal">Prices are in USD and billed through Shopify.</p>
   </div>
 </section>
 
@@ -493,14 +455,6 @@
           <a class="btn btn-glass" href="/contact">Talk to us</a>
         </div>
         <small>Free plan available. Paid plans have a 7-day free trial.</small>
-      </div>
-      <div class="cdemo" aria-hidden="true">
-        <div class="cchip"><svg width="18" height="18"><use href="#i-search"/></svg><span>gift for dad under $50</span></div>
-        <div class="ctiles">
-          <div class="ctile k1"><span class="cthumb"><svg width="26" height="26"><use href="#i-cup"/></svg></span><b>Coffee set</b><em>$34</em></div>
-          <div class="ctile k2"><span class="cthumb"><svg width="26" height="26"><use href="#i-gift"/></svg></span><b>Gift box</b><em>$42</em></div>
-          <div class="ctile k3"><span class="cthumb"><svg width="26" height="26"><use href="#i-jacket"/></svg></span><b>Fleece vest</b><em>$48</em></div>
-        </div>
       </div>
     </div>
   </div>

@@ -9,7 +9,7 @@
 .pp-meta a:hover { text-decoration: underline; }
 
 /* the short version, overlapping the hero */
-.pp-glance { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: -60px 0 36px; }
+.pp-glance { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: -60px 0 var(--section-y); }
 .pp-glance-card { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 24px; background: var(--s-card); border: 1px solid var(--s-line); box-shadow: var(--s-shadow); }
 .pp-glance-card b { font: 700 18px/1.25 var(--s-display); letter-spacing: -.02em; }
 .pp-glance-card span:last-child { color: var(--s-ink-2); font-size: 14.5px; line-height: 1.5; }
