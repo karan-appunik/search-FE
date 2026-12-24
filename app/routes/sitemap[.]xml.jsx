@@ -6,7 +6,8 @@ const SITE = "https://askmerce.space";
 
 // Fixed pages: [path, last changed].
 const PAGES = [
-  ["/", "2026-12-01"],
+  ["/", "2026-12-24"],
+  ["/pricing", "2026-12-24"],
   ["/keyword-search-vs-ai-search", "2026-12-11"],
   ["/blog", null],
   ["/contact", "2026-12-11"],

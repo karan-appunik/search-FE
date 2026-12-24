@@ -15,9 +15,9 @@
 
 - Who it's for: Shopify merchants whose shoppers can't find products with the built-in search.
 - Setup: install from Shopify, then switch it on in the theme settings.
-- Availability: coming soon to the Shopify App Store.
-- Pricing: free for now.
-- Support: support@appunik.com
+- Availability: available on the Shopify App Store: https://apps.shopify.com/askmerce
+- Pricing (USD a month, billed through Shopify): Free ($0, 500 AI searches and 10,000 keyword searches); Starter ($19, 10,000 AI searches and 100,000 keyword searches, 7-day free trial); Growth ($49, 50,000 AI searches and unlimited keyword searches, 7-day free trial). Enterprise plans are available for stores that need more than 50,000 AI searches.
+- Support: hello@appunik.com
 
 ## Links
 

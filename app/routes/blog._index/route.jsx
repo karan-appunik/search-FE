@@ -161,10 +161,10 @@ export default function BlogIndex() {
         <section className="bl-band reveal" aria-labelledby="bl-band-title">
           <div>
             <h2 id="bl-band-title">Let shoppers search in their own words.</h2>
-            <p>Askmerce adds AI search to your Shopify theme&apos;s search bar. No code, free for now.</p>
+            <p>Askmerce adds AI search to your Shopify theme&apos;s search bar. No code, with a free plan.</p>
           </div>
           <div className="bl-band-ctas">
-            <a className="site-btn site-btn-lime" href="/install">Get Askmerce</a>
+            <a className="site-btn site-btn-lime" href="https://apps.shopify.com/askmerce">Get it on the Shopify App Store</a>
             <a className="site-btn site-btn-glass" href="/how-it-works">How it works</a>
           </div>
         </section>

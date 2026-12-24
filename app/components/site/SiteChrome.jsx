@@ -89,12 +89,11 @@ export function SiteChrome({ children, bleed = false }) {
             <a href="/how-it-works">How it works</a>
             <a href="/compare">See the difference</a>
             <a href="/features">Features</a>
-            <Link to="/blog">Blog</Link>
-            <Link to="/contact">Contact</Link>
+            <a href="/pricing">Pricing</a>
           </nav>
           <div className="site-navend">
             <ThemeToggle />
-            <a className="site-btn site-btn-lime site-btn-sm" href="/install">Install</a>
+            <a className="site-btn site-btn-lime site-btn-sm" href="https://apps.shopify.com/askmerce">Install</a>
             <button
               type="button"
               className="site-menu-btn"
@@ -126,6 +125,7 @@ export function SiteChrome({ children, bleed = false }) {
             <a href="/how-it-works">How it works</a>
             <a href="/compare">See the difference</a>
             <a href="/features">Features</a>
+            <a href="/pricing">Pricing</a>
           </nav>
           <nav className="site-foot-col" aria-label="Resources">
             <b>Resources</b>
@@ -136,6 +136,7 @@ export function SiteChrome({ children, bleed = false }) {
             <b>Company</b>
             <Link to="/contact">Contact</Link>
             <Link to="/privacy">Privacy policy</Link>
+            <a href="https://apps.shopify.com/askmerce">Askmerce on the Shopify App Store</a>
           </nav>
         </div>
         <div className="site-wrap site-foot-base">
@@ -152,7 +153,7 @@ export function SiteChrome({ children, bleed = false }) {
 // Full-width navy page header with soft moving glows, like the
 // home page hero. Used by contact, privacy and the comparison page.
 // eslint-disable-next-line react/prop-types
-export function PageHero({ eyebrow, title, lead, children, word, crumb, className = "" }) {
+export function PageHero({ eyebrow, title, lead, children, crumb, className = "" }) {
   return (
     <header className={`site-phero ${className}`}>
       <div className="site-phero-bg" aria-hidden="true">
@@ -160,7 +161,6 @@ export function PageHero({ eyebrow, title, lead, children, word, crumb, classNam
         <span className="site-glow g2" />
         <span className="site-glow g3" />
         <span className="site-grid" />
-        {word && <span className="site-bigword">{word}</span>}
       </div>
       <div className="site-wrap site-phero-in">
         {crumb && (
