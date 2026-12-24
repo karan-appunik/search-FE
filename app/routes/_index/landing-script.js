@@ -63,23 +63,30 @@ export function startLanding() {
       {q:"gift for dad who loves coffee", why:"Matched the person, the occasion and the interest", items:[["Pour-over coffee set","$42","cup","amber"],["Stoneware mug duo","$28","cup","coral"],["Gift card bundle","$50","gift","violet"]]},
       {q:"couch for a small living room", why:"Matched couch → sofas, and a small space", items:[["Compact loveseat","$649","sofa","sky"],["2-seat linen sofa","$720","sofa","violet"],["Armless sofa","$560","sofa","mint"]]}
     ];
+    // The page ships with the first search already typed and its results
+    // showing (see landing.html), so the demo is never empty, also with
+    // scripts off or reduced motion. The loop then moves on to the next
+    // searches; results stay on screen (dimmed) while the next one is typed.
     var hq = document.getElementById("heroQ"), hr = document.getElementById("heroResults"), hw = document.getElementById("heroWhy");
+    function cardsHtml(d){ return d.items.map(function(it){ return '<div class="hcard">'+thumb(it[2],it[3])+'<div><b>'+it[0]+'</b><span>'+it[1]+'</span></div></div>'; }).join(""); }
     async function heroLoop(){
-      await wait(1700);
-      var i = 0;
+      if(reduce) return;
+      var i = 1;
+      await wait(4200);
       while(alive){
         var d = heroData[i % heroData.length];
-        hr.innerHTML = d.items.map(function(it){ return '<div class="hcard">'+thumb(it[2],it[3])+'<div><b>'+it[0]+'</b><span>'+it[1]+'</span></div></div>'; }).join("");
+        hr.querySelectorAll(".hcard").forEach(function(c){ c.classList.add("dim"); });
         hw.style.opacity = 0;
+        for(var b=hq.textContent.length;b>=0;b--){ hq.textContent = hq.textContent.slice(0,b); await wait(22); }
         for(var k=1;k<=d.q.length;k++){ hq.textContent = d.q.slice(0,k); await wait(55 + Math.random()*60); }
         await wait(350);
+        if(!alive) return;
+        hr.innerHTML = cardsHtml(d);
         hw.innerHTML = '<svg class="spark" style="color:var(--lime-deep)"><use href="#i-spark"/></svg>'+d.why;
         hw.style.opacity = 1;
         var cards = hr.querySelectorAll(".hcard");
         for(var c=0;c<cards.length;c++){ cards[c].classList.add("show"); await wait(140); }
-        await wait(2600);
-        for(var c2=0;c2<cards.length;c2++) cards[c2].classList.remove("show");
-        for(var b=d.q.length;b>=0;b--){ hq.textContent = d.q.slice(0,b); await wait(22); }
+        await wait(3600);
         i++;
       }
     }

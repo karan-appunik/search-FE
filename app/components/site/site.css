@@ -1,6 +1,9 @@
 /* Public website pages (blog, contact, privacy, keyword search vs
    AI search). Same colours, fonts, top bar and footer as the home
    page (routes/_index/landing.css). Light/dark: html[data-theme]. */
+/* One top/bottom padding for every section on the site (same value in routes/_index/landing.css). */
+:root { --section-y: clamp(32px, 4vw, 48px); }
+
 .site-page {
   --s-bg: #f6f7f2;
   --s-card: #fff;
@@ -111,7 +114,7 @@ html[data-theme="dark"] .site-top.scrolled .site-bar { box-shadow: 0 12px 30px -
 }
 
 /* ---------- full-width page header (contact, privacy, comparison) ---------- */
-.site-phero { position: relative; overflow: hidden; isolation: isolate; background: var(--s-navy); color: #fff; padding: 112px 0 56px; }
+.site-phero { position: relative; overflow: hidden; isolation: isolate; background: var(--s-navy); color: #fff; padding: 112px 0 var(--section-y); }
 .site-phero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .site-glow { position: absolute; border-radius: 50%; opacity: .55; animation: site-drift 18s ease-in-out infinite; }
 .site-glow.g1 { width: 680px; height: 680px; right: -220px; top: -280px; background: radial-gradient(closest-side, rgba(198, 244, 50, .4), transparent); }
@@ -132,7 +135,7 @@ html[data-theme="dark"] .site-top.scrolled .site-bar { box-shadow: 0 12px 30px -
 .site-phero h1 .accent { color: var(--s-lime); }
 .site-phero-lead { margin: 0; max-width: 640px; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.6; color: #c3cbd8; }
 @media (max-width: 640px) {
-  .site-phero { padding: 96px 0 40px; }
+  .site-phero { padding: 96px 0 var(--section-y); }
 }
 
 /* ---------- boxed page hero (blog) ---------- */
@@ -151,9 +154,9 @@ html[data-theme="dark"] .site-top.scrolled .site-bar { box-shadow: 0 12px 30px -
 .site-phero .site-crumbs { margin: 0; color: #aeb8c8; }
 
 /* ---------- footer ---------- */
-.site-foot { border-top: 1px solid var(--s-line); padding: 40px 0 22px; margin-top: 56px; font-size: 15px; }
-.site-foot-grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 36px 32px; }
-.site-foot-brand { display: flex; flex-direction: column; gap: 14px; max-width: 340px; }
+.site-foot { border-top: 1px solid var(--s-line); padding: 40px 0 22px; margin-top: var(--section-y); font-size: 15px; }
+.site-foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 36px 48px; }
+.site-foot-brand { display: flex; flex-direction: column; gap: 14px; flex: 0 1 340px; }
 .site-foot-brand .site-brand img { width: 34px; height: 34px; border-radius: 9px; }
 .site-foot-brand p { margin: 0; color: var(--s-ink-2); font-size: 15px; }
 .site-foot-col { display: flex; flex-direction: column; gap: 14px; }
@@ -162,12 +165,11 @@ html[data-theme="dark"] .site-top.scrolled .site-bar { box-shadow: 0 12px 30px -
 .site-foot-col a:hover { opacity: 1; color: var(--s-lime-deep); text-decoration: underline; text-underline-offset: 4px; }
 .site-foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--s-line); color: var(--s-ink-3); font-size: 14px; }
 @media (max-width: 760px) {
-  .site-foot-grid { grid-template-columns: 1fr 1fr; }
+  .site-foot-grid { display: grid; grid-template-columns: 1fr 1fr; }
   .site-foot-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .site-hero { border-radius: 24px; margin: 12px 0 20px; }
-  .site-foot { margin-top: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
