@@ -68,7 +68,13 @@ export const loader = async ({ request }) => {
         "/api/ai-search/search",
         {
           method: "GET",
-          searchParams: { shop, q: query, mode },
+          searchParams: {
+            shop,
+            q: query,
+            mode,
+            // A suggested question was chosen (always an AI search).
+            ask: url.searchParams.get("ask") === "1" ? "1" : undefined,
+          },
           // Customer typed past this search: cancel it in the
           // backend too, so its AI call is dropped.
           signal: request.signal,

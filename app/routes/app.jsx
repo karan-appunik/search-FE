@@ -2,6 +2,7 @@ import { Outlet, useLoaderData, useRouteError } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
 import { authenticate } from "../shopify.server";
+import { isBillingEnabled, syncShopPlan } from "../utils/plan.server";
 import adminStyles from "../styles/admin-ui.css?url";
 
 // Admin page design (see app/components/ui.jsx).
@@ -16,14 +17,23 @@ export const links = () => [
 ];
 
 export const loader = async ({ request }) => {
-  await authenticate.admin(request);
+  const { admin, session } = await authenticate.admin(request);
 
   // eslint-disable-next-line no-undef
-  return { apiKey: process.env.SHOPIFY_API_KEY || "" };
+  const apiKey = process.env.SHOPIFY_API_KEY || "";
+
+  // The Plans page appears once plans are live (same switch as the backend).
+  const billingEnabled = isBillingEnabled();
+
+  // Plans on: keep the backend's copy of this store's plan current
+  // (throttled, not awaited, never fails the page). Off: does nothing.
+  syncShopPlan(admin, session?.shop);
+
+  return { apiKey, billingEnabled };
 };
 
 export default function App() {
-  const { apiKey } = useLoaderData();
+  const { apiKey, billingEnabled } = useLoaderData();
 
   return (
     <AppProvider embedded apiKey={apiKey}>
@@ -33,6 +43,7 @@ export default function App() {
         <s-link href="/app/goal-products">Goals &amp; Rules</s-link>
         {/* Search Preview is hidden for now (the page and its API route still exist). */}
         <s-link href="/app/search-questions">Search Questions</s-link>
+        {billingEnabled && <s-link href="/app/plans">Plans</s-link>}
       </s-app-nav>
       <Outlet />
     </AppProvider>
