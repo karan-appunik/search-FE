@@ -25,7 +25,7 @@
 .site-page .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; }
 .post-excerpt { margin: 0; font-size: clamp(17px, 1.8vw, 20px); color: var(--s-ink-2); line-height: 1.6; }
 .post-head .blog-meta { margin-top: 4px; }
-.post-cover { width: 100%; margin: 28px 0 0; border-radius: 22px; display: block; }
+.post-cover { width: 100%; height: auto; margin: 28px 0 0; border-radius: 22px; display: block; }
 
 .post-body { margin-top: 32px; font-size: 18px; line-height: 1.75; }
 .post-body > :first-child { margin-top: 0; }

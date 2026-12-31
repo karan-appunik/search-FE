@@ -20,7 +20,7 @@ export function PostCard({ post, headingLevel = "h2" }) {
       <Link to={`/blog/${post.slug}`} className="bl-card-link">
         <div className="bl-card-cover">
           {post.coverImageUrl ? (
-            <img src={post.coverImageUrl} alt={post.coverImageAlt || ""} loading="lazy" />
+            <img src={post.coverImageUrl} alt={post.coverImageAlt || ""} width="1200" height="630" loading="lazy" />
           ) : (
             <CoverFallback category={post.category} />
           )}
