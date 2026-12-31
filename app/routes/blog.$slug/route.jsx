@@ -117,7 +117,7 @@ export default function BlogPost() {
           </header>
 
           {post.coverImageUrl && (
-            <img className="post-cover" src={post.coverImageUrl} alt={post.coverImageAlt || ""} />
+            <img className="post-cover" src={post.coverImageUrl} alt={post.coverImageAlt || ""} width="1200" height="630" />
           )}
 
           <div

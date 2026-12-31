@@ -41,6 +41,38 @@ export interface BackendFetchResult {
   data: unknown;
 }
 
+export interface BackendBinaryResult {
+  ok: boolean;
+  status: number;
+  contentType: string;
+  body: ArrayBuffer | null;
+}
+
+/*
+ * GET for a binary answer (blog cover images). Same URL and secret
+ * handling as backendInternalFetch; nothing else changes.
+ */
+export async function backendInternalFetchBinary(
+  path: string,
+  { signal }: { signal?: AbortSignal } = {}
+): Promise<BackendBinaryResult> {
+  try {
+    const response = await fetch(`${getBackendUrl()}${path}`, {
+      headers: { "x-internal-api-secret": getInternalSecret() },
+      signal
+    });
+
+    return {
+      ok: response.ok,
+      status: response.status,
+      contentType: response.headers.get("content-type") || "application/octet-stream",
+      body: response.ok ? await response.arrayBuffer() : null
+    };
+  } catch {
+    return { ok: false, status: 502, contentType: "", body: null };
+  }
+}
+
 /*
  * Calls an authenticated backend endpoint under /api/internal.
  *

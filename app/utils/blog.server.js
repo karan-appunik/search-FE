@@ -1,6 +1,8 @@
-import { backendInternalFetch } from "./backend.server";
+import { backendInternalFetch, backendInternalFetchBinary } from "./backend.server";
 
-// Published blog posts, read from the backend (server-side only).
+// Live blog posts, read from the backend (server-side only). The backend
+// only returns posts that are published AND whose publish date has come,
+// so scheduled posts never reach the website, the sitemap or search engines.
 
 const TIMEOUT_MS = 8000;
 
@@ -52,8 +54,32 @@ export async function getAllPublishedPosts() {
   return all;
 }
 
+// Dates are shown in India time (the dashboard's publish date is midnight IST),
+// so a post dated 5 March never shows as 4 March.
 export function formatDate(value) {
   return value
-    ? new Date(value).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" })
+    ? new Date(value).toLocaleDateString("en-US", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Kolkata",
+      })
     : "";
+}
+
+// Cover image uploaded in the dashboard. null = not found.
+export async function getBlogImage(id) {
+  const result = await backendInternalFetchBinary(`/api/internal/blog/images/${id}`, {
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+
+  if (result.status === 404) {
+    return null;
+  }
+
+  if (!result.ok) {
+    throw new Response("Image is temporarily unavailable", { status: 503 });
+  }
+
+  return result;
 }

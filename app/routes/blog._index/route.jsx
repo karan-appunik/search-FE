@@ -109,7 +109,7 @@ export default function BlogIndex() {
                 <Link to={`/blog/${post.slug}`} className="blog-card-link">
                   <div className="blog-card-cover">
                     {post.coverImageUrl ? (
-                      <img src={post.coverImageUrl} alt={post.coverImageAlt || ""} loading="lazy" />
+                      <img src={post.coverImageUrl} alt={post.coverImageAlt || ""} width="1200" height="630" loading="lazy" />
                     ) : (
                       <span className="blog-card-cover-fallback" aria-hidden="true">{post.category}</span>
                     )}
